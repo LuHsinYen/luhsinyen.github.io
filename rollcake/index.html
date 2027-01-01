@@ -16,7 +16,7 @@ body{background:#f7f3ec}.stage{background:#fffdf9}.viewport{background:#dfd9d1}.
 </head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo">卷!</div><div><b>ROLL! 生乳捲研究所</b><small>SWISS ROLL LAB</small></div></div><div class="top-actions"><button class="small-btn" id="bookBtn">圖鑑 <b id="bookCount">0/12</b></button><button class="small-btn" id="resetBtn">↻ 重來</button></div></header>
-<div class="intro"><div><h1>今天要捲什麼？</h1><p>做一份甜點，或一份無人敢吃的實驗品。</p></div><span class="version">V6.0</span></div>
+<div class="intro"><div><h1>今天要捲什麼？</h1><p>做一份甜點，或一份無人敢吃的實驗品。</p></div><span class="version">V7.0</span></div>
 <nav class="steps" id="steps"></nav>
 <div class="layout">
 <section class="panel stage"><div class="stage-header"><b id="stageLabel">蛋糕工作台</b><div class="view-btns"><button id="viewZoomOut" title="縮小" aria-label="縮小">−</button><button id="viewZoomIn" title="放大" aria-label="放大">＋</button><button id="viewCenter" title="移回蛋糕中央，保留角度">置中</button><button id="viewCut" class="hidden" aria-pressed="false">切面</button></div></div><div class="viewport"><div id="assetLoading" style="position:absolute;inset:0;display:grid;place-items:center;background:#e0d8cb;color:#6f6156;font-weight:800;z-index:3">正在載入食材材質…</div><canvas id="scene" aria-label="3D 生乳捲工作台" tabindex="0"></canvas><div class="scene-status" id="sceneStatus">原味香草蛋糕</div><div class="hint" id="hint">選擇蛋糕胚口味</div><div id="fallback" class="fallback hidden">3D 畫面無法啟動。請確認瀏覽器支援 WebGL，並重新整理。</div></div><div class="stage-footer"><span id="counterText">蛋糕胚準備中</span><b id="toolStatus">製作中</b></div><div class="camera-guide" id="cameraGuide"></div></section>
@@ -120,7 +120,7 @@ function bar(id,p,warn=false){let e=$(id);if(e){e.querySelector('i').style.width
 function refreshMetrics(){
  let v=stats(),over=loadRisk();
  $('sceneStatus').textContent=[st.cake+'蛋糕胚',st.tool==='cream'?'擠花袋：'+st.cream:st.tool==='spread'?'抹刀：手動抹奶油':'內餡：'+st.fill,st.progress>=100?'捲製完成':'捲製 '+Math.floor(st.progress)+'%',st.topping+'・'+st.decor.length+' 件',st.review?.name||'成品'][st.step];
- $('hint').textContent=view==='cut'?'切面模式・從各個角度觀察': ['選擇口味與顏色','按住拖動：'+(st.tool==='cream'?'擠出奶油':st.tool==='spread'?'抹平奶油':'放入選定內餡'),'沿箭頭拖動蛋糕，或按住下方按鈕', '輕點放置裝飾，拖曳旋轉','旋轉觀察，或下載你的作品'][st.step];
+ $('hint').textContent=view==='cut'?'切面模式・觀察奶油與內餡': ['選擇口味與顏色','按住拖動：'+(st.tool==='cream'?'擠出奶油':st.tool==='spread'?'抹平奶油':'放入選定內餡'),'沿箭頭拖動蛋糕，或按住下方按鈕', '輕點放置裝飾，拖曳旋轉','旋轉觀察，或下載你的作品'][st.step];
  $('cameraGuide').textContent=(isTouchDevice()?'單指拖空白處／雙指拖動旋轉・雙指捏合縮放':'拖空白處／右鍵拖動旋轉・滾輪縮放・中鍵平移');
  $('counterText').textContent=['厚度：'+['','薄','偏薄','標準','厚','超厚'][st.thickness],'奶油 '+Math.round(v.mass)+' 單位 / 內餡 '+v.fill+' 塊','捲製 '+Math.floor(st.progress)+'%','裝飾 '+st.decor.length+' 件','已收錄作品'][st.step];
  $('toolStatus').textContent=st.step===2?(st.damage>18?'出現裂痕':st.spill>18?'餡料溢出':st.progress>=100?'捲製完成':'捲製中'):st.step===1?(over>0.45?'注意爆餡！':'自由製作'):st.step===4?'鑑定完成':'自由製作';
@@ -293,20 +293,41 @@ function panBy(dx,dy){if(!camera)return;let unit=cameraDistance()*2*Math.tan(37*
 function hideTools(){if(bag)bag.visible=false;if(spatula)spatula.visible=false;dirty=true}
 function cancelInteraction(){active=null;multiGesture=null;pointers.clear();hold=false;hideTools()}
 function releaseFood(){for(let o of food.children){o.traverse(n=>{if(n.userData.dynamic&&n.geometry)n.geometry.dispose();if(n.isInstancedMesh)n.dispose()})}food.clear()}
+let windingCache=null;
+const TAU=Math.PI*2;
+function windingProfile(){
+ const v=stats(),t=thick(),key=[t,v.mass,v.fillLoad,st.tightness].join('|');
+ if(windingCache?.key===key)return windingCache;
+ // The inner hook becomes longer for a thin filling or tight roll; a generous filling
+ // produces the characteristic large cream center and short inward curl.
+ const hook=clamp(4.65-v.mass*.039-v.fillLoad*.035+(st.tightness-60)*.013,1.25,4.75),
+ start=clamp(.19+v.mass*.0016+v.fillLoad*.0024,.19,.42),total=TAU+hook,N=480;
+ function frac(phi){let u=clamp(phi/hook,0,1);return start+(1-start)*u*u*(3-2*u)}
+ function deriv(phi){let u=clamp(phi/hook,0,1);return phi<hook?(1-start)*6*u*(1-u)/hook:0}
+ let lengths=[0],previous=null,len=0;
+ for(let i=0;i<=N;i++){let a=i/N*total,f=frac(a),x=-f*Math.sin(a),y=-f*Math.cos(a);if(previous){len+=Math.hypot(x-previous[0],y-previous[1]);lengths.push(len)}previous=[x,y]}
+ const radius=S/len;for(let i=0;i<lengths.length;i++)lengths[i]*=radius;
+ function phiAt(s){s=clamp(s,0,S);let lo=0,hi=N;while(hi-lo>1){let m=(lo+hi)>>1;if(lengths[m]<=s)lo=m;else hi=m}let f=(s-lengths[lo])/Math.max(.00001,lengths[hi]-lengths[lo]);return (lo+clamp(f,0,1))/N*total}
+ function sAt(phi){let f=clamp(phi/total,0,1)*N,i=Math.min(N-1,Math.floor(f));return lengths[i]+(lengths[i+1]-lengths[i])*(f-i)}
+ return windingCache={key,hook,total,radius,frac,deriv,phiAt,sAt,innerS:sAt(hook),minR:radius*start}
+}
+function baseSquash(y,R,strength){let edge=-R*.57;if(y>=edge)return y;let d=edge-y;return y+strength*d*d/(R*.86)}
+function baseSlope(y,R,strength){return y>=-R*.57?1:Math.max(.15,1-strength*2*(-R*.57-y)/(R*.86))}
 function params(){
- const progress=st.step<2?0:st.progress/100,t=thick(),v=stats(),pitch=t+.115+Math.min(.155,v.mass*.00098+v.fillLoad*.0023)+(100-st.tightness)*.00095,r0=Math.max(.095,t*.64)+Math.min(.11,v.fillLoad*.002+v.mass*.00038),b=pitch/(2*Math.PI),rLen=S*progress;
- const primitive=x=>(x*Math.sqrt(x*x+b*b)+b*b*Math.asinh(x/b))/(2*b),origin=primitive(r0);
- function radiusAt(len){let r=Math.sqrt(r0*r0+2*b*len);for(let i=0;i<4;i++)r=Math.max(r0,r-(primitive(r)-origin-len)*b/Math.sqrt(r*r+b*b));return r}
- let R=radiusAt(rLen),angle=(R-r0)/b,finish=progress>=.99999,tailShift=s=>{if(!finish)return 0;let t=clamp((s-(S-.56))/.56,0,1);return (pitch-thick()-.023)*t*t*(3-2*t)*.88};
- let centerY=hbase()+R;if(finish){let support=0;for(let i=0;i<=240;i++){let s=S*i/240,r=radiusAt(s),a=(r-r0)/b-angle;support=Math.max(support,(r-tailShift(s))*Math.cos(a)+t*.5*Math.cos(a-Math.atan(b/r)))}centerY=.028+support}
- return {progress,t,pitch,rLen,R,b,r0,angle,contact:(S-rLen)*.5,centerY,radiusAt,lengthAt:r=>primitive(r)-origin,tailShift,finish,cache:new Map()};
+ const progress=st.step<2?0:st.progress/100,t=thick(),v=stats(),profile=windingProfile(),rLen=S*progress,phi=profile.phiAt(rLen),R=profile.radius*profile.frac(phi),der=profile.radius*profile.deriv(phi),delta=Math.atan2(der,R),finish=progress>=.99999,
+ contact=(S-rLen)*.5,strength=clamp((progress-.68)/.32,0,1)*.62,cos=Math.cos(delta),sin=Math.sin(delta),centerX=contact+R*sin,centerY=hbase()-baseSquash(-R*cos,profile.radius,strength);
+ return {progress,t,profile,rLen,phi,R,contact,centerX,centerY,cos,sin,strength,finish,pitch:t+.11+Math.min(.14,v.mass*.0011+v.fillLoad*.002),tailShift:()=>0,cache:new Map()}
 }
 function path(s,A){
- if(A.cache?.has(s))return A.cache.get(s);
- const {rLen,R,b,r0,angle,contact,centerY}=A;let p;
- if((s>=rLen&&!A.finish)||rLen<.001)p={x:contact-(s-rLen),y:hbase(),nx:0,ny:1,a:0};
- else {let r=A.radiusAt(s),a=(r-r0)/b-angle,delta=Math.atan(b/r),rad=r-A.tailShift(s);p={x:contact-rad*Math.sin(a),y:centerY-rad*Math.cos(a),nx:Math.sin(a-delta),ny:Math.cos(a-delta),a}}
- A.cache?.set(s,p);return p;
+ if(A.cache?.has(s))return A.cache.get(s);let p;
+ if((s>=A.rLen&&!A.finish)||A.rLen<.001)p={x:A.contact-(s-A.rLen),y:hbase(),nx:0,ny:1,a:0};
+ else{
+  let phi=A.profile.phiAt(s),a=phi-A.phi,rad=A.profile.radius*A.profile.frac(phi),dr=A.profile.radius*A.profile.deriv(phi),
+  x=-rad*Math.sin(a),y=-rad*Math.cos(a),dx=-dr*Math.sin(a)-rad*Math.cos(a),dy=-dr*Math.cos(a)+rad*Math.sin(a),
+  rx=x*A.cos+y*A.sin,ry=-x*A.sin+y*A.cos,tx=dx*A.cos+dy*A.sin,ty=(-dx*A.sin+dy*A.cos)*baseSlope(ry,A.profile.radius,A.strength),norm=Math.hypot(tx,ty)||1;
+  p={x:A.centerX+rx,y:A.centerY+baseSquash(ry,A.profile.radius,A.strength),nx:ty/norm,ny:-tx/norm,a,phi}
+ }
+ A.cache?.set(s,p);return p
 }
 function frontZ(){return view==='cut'?0:W/2}
 function sponge(A){
@@ -345,15 +366,80 @@ function creamField(){
  return creamFieldCache={h,r,g,b};
 }
 function creamMesh(A){
- if(!st.dabs.length)return;
+ if(!st.dabs.length||A.finish)return;
  let F=creamField(),jMax=view==='cut'?GZ/2:GZ,cols=jMax+1,pos=[],colors=[],uv=[],idx=[];
  function level(i,j){let s=i/GX*S,k=i*(GZ+1)+j,hh=F.h[k],curled=A.finish?1:clamp((A.rLen-s)/.18,0,1),limit=Math.max(.025,A.pitch-A.t-A.tailShift(s));return hh*(1-curled)+Math.min(hh,limit*.96)*curled}
  function vert(i,j,bottom=false){let s=i/GX*S,z=j/GZ*W-W/2,p=path(s,A),k=i*(GZ+1)+j,hh=bottom?0:level(i,j),d=A.t/2+.002+hh;pos.push(p.x+p.nx*d,p.y+p.ny*d,z);colors.push(F.r[k]||.98,F.g[k]||.92,F.b[k]||.82);uv.push(s*1.35,z*1.35+(bottom?.22:0))}
  for(let i=0;i<=GX;i++)for(let j=0;j<=jMax;j++)vert(i,j);
- for(let i=0;i<GX;i++)for(let j=0;j<jMax;j++){let k=i*cols+j;if(Math.max(level(i,j),level(i+1,j),level(i,j+1),level(i+1,j+1))>.008)idx.push(k,k+1,k+cols,k+1,k+cols+1,k+cols)}
+ for(let i=0;i<GX;i++)for(let j=0;j<jMax;j++){if(A.progress>.19&&(i+1)/GX*S<A.rLen-.095)continue;let k=i*cols+j;if(Math.max(level(i,j),level(i+1,j),level(i,j+1),level(i+1,j+1))>.008)idx.push(k,k+1,k+cols,k+1,k+cols+1,k+cols)}
  // Close the cream layer at both visible roll ends, including the sliced face.
- for(let j of [0,jMax])for(let i=0;i<GX;i++)if(Math.max(level(i,j),level(i+1,j))>.008){let k=pos.length/3;vert(i,j);vert(i+1,j);vert(i,j,true);vert(i+1,j,true);idx.push(k,k+1,k+2,k+1,k+3,k+2)}
+ for(let j of [0,jMax])for(let i=0;i<GX;i++)if((A.progress<=.19||(i+1)/GX*S>=A.rLen-.095)&&Math.max(level(i,j),level(i+1,j))>.008){let k=pos.length/3;vert(i,j);vert(i+1,j);vert(i,j,true);vert(i+1,j,true);idx.push(k,k+1,k+2,k+1,k+3,k+2)}
  let geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geom.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geom.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geom.setIndex(idx);geom.computeVertexNormals();let mesh=addMesh(food,geom,creamSurfaceMat,0,0,0);mesh.userData.dynamic=true;
+}
+function coreRadius(A){
+ // Increase the compressed center as the sheet wraps it; the finished cylinder
+ // overlaps the inside of the cake skin by a few millimeters so no light leaks through.
+ const amount=clamp((A.progress-.08)/.24,0,1),
+ r=Math.max(.035,A.R-A.t*.34);
+ return Math.max(.028,r*(.54+.46*amount))
+}
+let corePaletteCache=null;
+function creamPalette(){
+ // Precompute the deposited colors on a small grid once per recipe, not once per frame.
+ let key=st.dabs.map(d=>[d.s,d.z,d.name,d.vol].join(',')).join(';');
+ if(corePaletteCache?.key===key)return corePaletteCache;
+ let items=st.dabs.map(d=>({s:d.s,z:d.z,weight:d.vol,c:new THREE.Color(lookup(creams,d.name)[1])})),global=new THREE.Color(0,0,0),n=0;
+ for(let d of items){global.r+=d.c.r*d.weight;global.g+=d.c.g*d.weight;global.b+=d.c.b*d.weight;n+=d.weight}
+ if(n>0)global.multiplyScalar(1/n);else global.set(lookup(creams,st.cream)[1]);
+ const Z=18,X=24,grid=[];
+ for(let i=0;i<=X;i++)for(let j=0;j<=Z;j++){
+  let s=i/X*S,z=j/Z*W-W/2,c=new THREE.Color(0,0,0),sum=0;
+  for(let d of items){let dz=(d.z-z)/.47,ds=(d.s-s)/.82,w=d.weight*Math.exp(-dz*dz-ds*ds*.65);c.r+=d.c.r*w;c.g+=d.c.g*w;c.b+=d.c.b*w;sum+=w}
+  grid.push(sum>.0001?c.multiplyScalar(1/sum).lerp(global,.12):global.clone())
+ }
+ function at(z,s){let x=clamp(s/S*X,0,X),y=clamp((z+W/2)/W*Z,0,Z),i=Math.min(X-1,Math.floor(x)),j=Math.min(Z-1,Math.floor(y)),k=i*(Z+1)+j;return grid[k].clone().lerp(grid[k+Z+1],x-i).lerp(grid[k+1].clone().lerp(grid[k+Z+2],x-i),y-j)}
+ return corePaletteCache={key,at,global}
+}
+function solidCreamCore(A){
+ if(st.step<2||A.progress<.12||!st.dabs.length)return;
+ let radius=coreRadius(A),end=frontZ(),start=-W/2,edgeInset=.0025,Z=20,N=80,RINGS=9,pos=[],colors=[],uv=[],idx=[],palette=creamPalette();
+ let zFront=end-edgeInset,zBack=start+edgeInset;
+ function rim(a,r){let x=r*Math.sin(a),y=r*Math.cos(a);return [A.centerX+x,A.centerY+baseSquash(y,A.profile.radius,A.strength)]}
+ function vert(a,r,z,c,side=false){let xy=rim(a,r);pos.push(xy[0],xy[1],z);colors.push(c.r,c.g,c.b);uv.push(side?(a/TAU)*2:(xy[0]-A.centerX)*1.6,side?z*1.45:(xy[1]-A.centerY)*1.6)}
+ function surfaceColor(a,z){let rel=((a-Math.PI)%TAU+TAU)%TAU-TAU,phi=clamp(A.phi+rel,0,A.phi),c=palette.at(z,A.profile.sAt(phi));return c.lerp(palette.global,Math.max(0,1-Math.abs(a-Math.PI)*3)*.45)}
+ // Sidewall of a real volume, occluded by the cake's outer layer when finished.
+ for(let k=0;k<=Z;k++){let z=zBack+(zFront-zBack)*k/Z;for(let j=0;j<=N;j++){let a=j/N*TAU;vert(a,radius,z,surfaceColor(a,z),true)}}
+ for(let k=0;k<Z;k++)for(let j=0;j<N;j++){let i=k*(N+1)+j;idx.push(i,i+1,i+N+1,i+1,i+N+2,i+N+1)}
+ // Dense cream fills each cut face; the sponge hook remains in front, visible as an inlay.
+ for(let z of [zBack,zFront]){
+  let off=pos.length/3;
+  for(let l=0;l<=RINGS;l++)for(let j=0;j<=N;j++){let a=j/N*TAU,f=l/RINGS,c=surfaceColor(a,z).lerp(palette.global,(1-f)*.72),r=radius*f;vert(a,r,z,c,false)}
+  for(let l=0;l<RINGS;l++)for(let j=0;j<N;j++){let i=off+l*(N+1)+j;idx.push(i,i+1,i+N+1,i+1,i+N+2,i+N+1)}
+ }
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();let m=addMesh(food,g,creamSurfaceMat,0,0,0);m.userData.dynamic=true;m.userData.solidCream=true;
+}
+// At a genuine end/center cut, reveal only filling pieces intersecting that plane.
+// The small face is colored and textured by the actual placed ingredient.
+const sectionMaterials=new Map();
+function ingredientSectionMaterial(d){
+ if(sectionMaterials.has(d.name))return sectionMaterials.get(d.name);
+ let [,c,,type]=lookup(ingredients,d.name),tag=d.name.includes('草莓')?'strawberryCut':d.name.includes('香蕉')?'banana':d.name.includes('芒果')?'mango':d.name.includes('巧克力')?'chocolate':d.name.includes('雞')?'chicken':d.name.includes('培根')?'bacon':d.name.includes('黃瓜')?'cucumber':type==='leaf'?'leaf':null,
+ tile=photoTiles[tag],material=new THREE.MeshStandardMaterial({color:tile?'#fff4e7':c,map:tile?.raw||null,bumpMap:tile?.bump||null,bumpScale:.002,roughness:.74,side:THREE.DoubleSide,envMapIntensity:.14});
+ sectionMaterials.set(d.name,material);return material
+}
+function revealFillingSections(A){
+ if(!A.finish)return;
+ const radius=coreRadius(A),ends=[-W/2,frontZ()];
+ for(let d of st.fillings){
+  let scale=[.67,1,1.37][d.size??1],type=lookup(ingredients,d.name)[3],depth=.135*scale;
+  for(let z of ends){let dist=Math.abs(z-d.z);if(dist>=depth)continue;
+   let p=path(d.s,A),offset=A.t/2+.07*scale,x=p.x+p.nx*offset-A.centerX,y=p.y+p.ny*offset-A.centerY,
+   r=Math.hypot(x,y),safe=Math.max(.035,radius-.105*scale);if(r>safe){x*=safe/r;y*=safe/r}
+   let f=Math.sqrt(Math.max(.04,1-(dist/depth)**2)),sx=.115*scale*f,sy=(type==='strip'||type==='leaf'?.052:.105)*scale*f,N=32,pos=[0,0,0],uv=[.5,.5],ind=[];
+   for(let i=0;i<=N;i++){let a=i/N*TAU,shape=type==='cube'?1/Math.max(Math.abs(Math.cos(a)),Math.abs(Math.sin(a))):1+(rand(i+43)-.5)*.12;let xx=Math.cos(a)*shape,yy=Math.sin(a)*shape;pos.push(xx*sx,yy*sy,0);uv.push(.5+xx*.46,.5+yy*.46);if(i<N)ind.push(0,i+1,i+2)}
+   let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ind);g.computeVertexNormals();let m=addMesh(food,g,ingredientSectionMaterial(d),A.centerX+x,A.centerY+y,z+(z<-.9?-.002:.002));m.rotation.z=d.rot*.5;m.userData.dynamic=true;m.userData.fillingSection=true;m.castShadow=false;
+  }
+ }
 }
 function batchSphere(items){
  // Instancing keeps long hand-piped cream trails inexpensive, including mobile.
@@ -506,10 +592,13 @@ function instanceFoodModels(){
  for(let root of roots)food.remove(root);for(let {geometry,material,matrices} of map.values()){let m=new THREE.InstancedMesh(geometry,material,matrices.length);matrices.forEach((mx,i)=>m.setMatrixAt(i,mx));m.instanceMatrix.needsUpdate=true;m.castShadow=true;m.receiveShadow=true;food.add(m)}
 }
 function outerAt(A,a){
- let angle=((a-Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI*2;
- if(Math.abs(angle+Math.PI*2)<.0001)angle=0;angle=Math.max(-A.angle,angle);
- let r=A.R+A.b*angle,s=clamp(A.lengthAt(r),0,S),p=path(s,A),nx=-p.nx,ny=-p.ny;
- return {x:p.x+nx*A.t*.5,y:p.y+ny*A.t*.5,nx,ny};
+ let target=a,rel=((a-Math.PI)%TAU+TAU)%TAU-TAU;if(Math.abs(rel+TAU)<.0001)rel=0;
+ let phi=clamp(A.phi+rel,0,A.phi),p,nx,ny,x,y;
+ // Squashed bottom is slightly elliptical; converge on the actual outer skin angle.
+ for(let i=0;i<3;i++){p=path(A.profile.sAt(phi),A);nx=-p.nx;ny=-p.ny;x=p.x+nx*A.t*.5;y=p.y+ny*A.t*.5;
+  if(A.finish){let now=Math.atan2(x-A.centerX,y-A.centerY),err=((target-now+Math.PI)%TAU+TAU)%TAU-Math.PI;phi=A.profile.hook+((phi+err-A.profile.hook)%TAU+TAU)%TAU}
+ }
+ return {x,y,nx,ny}
 }
 function sprinkleCrumbs(A){
  let count=st.step>=3?24:34,material=foodSurface('餅乾碎','chunk',new THREE.Color(cakeColor()).lerp(new THREE.Color('#bc874f'),.25),.93,.06,.06,.06);
@@ -522,10 +611,12 @@ function sprinkleCrumbs(A){
 }
 function drawScene(){
  if(!food)return;releaseFood();let A=params();if(softContact){const done=st.progress>=100;softContact.position.set(done?A.contact:0,st.step>=3?.024:.041,0);softContact.scale.set(done?Math.max(1.45,A.R*2.9):5.35,done?2.9:3.05,1);softContact.material.opacity=st.step>=3?.46:.64}if(rollArrow){rollArrow.visible=st.step===2&&st.progress<100;rollArrow.position.set(A.contact-.12,.045,-W/2-.33);rollArrow.scale.setScalar(clamp((S-A.rLen)*.6,.35,1.05))}if(board)board.visible=st.step<3;if(plate)plate.visible=st.step>=3;let Z=frontZ();sponge(A);
- if(st.step>=1)creamMesh(A);
+ if(st.step>=1)creamMesh(A);solidCreamCore(A);
  if(st.step>=1){let F=creamField();for(let i=0;i<st.fillings.length;i++){
   let d=st.fillings[i];if(view==='cut'&&d.z>Z+.26)continue;let p=path(d.s,A),idx=clamp(Math.round(d.s/S*GX),0,GX)*(GZ+1)+clamp(Math.round((d.z+W/2)/W*GZ),0,GZ),creamH=F.h[idx]||0,curled=d.s<A.rLen-.05,scale=[.67,1,1.37][d.size??1],height=A.t/2+(curled?Math.min(.045,creamH*.22):creamH*.70),compress=curled?Math.min(1,(A.pitch-A.t)/(.245*scale)):1;
-  foodModel(food,d.name,ingredients,p.x+p.nx*height,p.y+p.ny*height,d.z,scale,p.nx,p.ny,d.rot,compress);
+  let fx=p.x+p.nx*height,fy=p.y+p.ny*height;
+  if(A.finish){let x=fx-A.centerX,y=fy-A.centerY,r=Math.hypot(x,y),limit=Math.max(.025,coreRadius(A)-.105*scale);if(r>limit){fx=A.centerX+x*limit/r;fy=A.centerY+y*limit/r}}
+  foodModel(food,d.name,ingredients,fx,fy,d.z,scale,p.nx,p.ny,d.rot,compress);
  }}
  // Excess cream squeezes out at the actual spiral ends as the cake is rolled.
  if(st.step>=2&&st.progress>8){let leaks=[],cn=creamNames();for(let i=0;i<Math.floor(st.spill*.48);i++){let side=i%2?1:-1;if(view==='cut'&&side===1)continue;let angle=rand(i+112)*Math.PI*2,rr=A.R*(.45+rand(i+77)*.42);leaks.push({color:lookup(creams,cn[i%Math.max(1,cn.length)]||st.cream)[1],x:A.contact+Math.cos(angle)*rr,y:.065+rand(i+71)*.11,z:side*(W/2+.02+rand(i+90)*.28),sx:.16+rand(i)*.19,sy:.075,sz:.20})}batchSphere(leaks);
@@ -534,7 +625,7 @@ function drawScene(){
   for(let d of st.decor){if(view==='cut'&&d.z>Z+.22)continue;let o=outerAt(A,d.a);foodModel(food,d.name,toppings,o.x,o.y,d.z,[.72,1.05,1.45][d.size],o.nx,o.ny,d.rot)}
   const powder=lookup(powders,st.powder)[1];if(powder){let dots=[];for(let i=0;i<245;i++){let a=(rand(i+44)-.5)*2.5,z=(rand(i+552)-.5)*W*.96;if(z>Z)continue;let o=outerAt(A,a);dots.push({color:powder,x:o.x+o.nx*.012,y:o.y+o.ny*.012,z,nx:o.nx,ny:o.ny,sx:.025+rand(i)*.017,sy:.016,sz:.028})}batchSphere(dots)}
  }
- instanceFoodModels();sprinkleCrumbs(A);
+ instanceFoodModels();revealFillingSections(A);sprinkleCrumbs(A);
 }
 function snapshot(thumb){if(!renderer)return '';renderer.render(scene,camera);let c=renderer.domElement;if(!thumb)return c.toDataURL('image/png');let t=document.createElement('canvas');t.width=300;t.height=Math.max(100,Math.round(c.height/c.width*300));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}
 function hit(e,planeY){if(!pointerRay(e))return null;let point=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(up,-planeY),point))return null;return point}
@@ -551,7 +642,7 @@ function placeFill(p){if(st.fillings.length>=70)return;st.fillings.push({s:p.s,z
 function pointerRay(e){if(!camera)return false;let rect=$('scene').getBoundingClientRect();if(!rect.width||!rect.height)return false;mouse.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);camera.updateMatrixWorld(true);ray.setFromCamera(mouse,camera);return true}
 function surfaceHit(e){if(!spongeMesh||!pointerRay(e))return null;spongeMesh.updateMatrixWorld(true);let hits=ray.intersectObject(spongeMesh,false);return hits[0]||null}
 function decorHit(e){
- let hit=surfaceHit(e);if(!hit)return null;let p=hit.point,A=params(),a=Math.atan2(p.x-A.contact,p.y-A.centerY),o=outerAt(A,a),distance=Math.hypot(p.x-o.x,p.y-o.y);
+ let hit=surfaceHit(e);if(!hit)return null;let p=hit.point,A=params(),a=Math.atan2(p.x-A.centerX,p.y-A.centerY),o=outerAt(A,a),distance=Math.hypot(p.x-o.x,p.y-o.y);
  // Ends and exposed cut face are observation surfaces, not the cylindrical rind.
  if((Math.abs(hit.face?.normal.z||0)>.67&&(Math.abs(p.z-frontZ())<.04||Math.abs(p.z+W/2)<.04))||distance>.19||p.y<.065)return null;
  return {a,z:clamp(p.z,-W/2+.04,frontZ()-.04)};
@@ -587,7 +678,7 @@ function pointerDown(e){
  beginAction(e,k);
 }
 function rollDrag(dx,dy,dt){
- if(!camera)return;let A=params(),center=new THREE.Vector3(A.contact,A.centerY,0),from=center.clone().project(camera),to=center.clone().add(new THREE.Vector3(-1,0,0)).project(camera),w=canvasSize.w||$('scene').clientWidth,h=canvasSize.h||$('scene').clientHeight;
+ if(!camera)return;let A=params(),center=new THREE.Vector3(A.centerX,A.centerY,0),from=center.clone().project(camera),to=center.clone().add(new THREE.Vector3(-1,0,0)).project(camera),w=canvasSize.w||$('scene').clientWidth,h=canvasSize.h||$('scene').clientHeight;
  let ax=(to.x-from.x)*w*.5,ay=-(to.y-from.y)*h*.5,den=Math.hypot(ax,ay);if(den<.1)return;
  // Reprojection makes the roll direction follow world-space -X even after turning 180 degrees.
  let along=(dx*ax+dy*ay)/den;if(along<=0)return;
