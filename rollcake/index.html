@@ -6,17 +6,17 @@
 <meta name="theme-color" content="#f6ecdd">
 <style>
 :root{--ink:#453b34;--muted:#87766b;--paper:#fffaf2;--line:#e5d8c8;--red:#a95045;--pink:#f1d7ce;--green:#596c54;--cream:#f6ecdd}
-*{box-sizing:border-box}body{margin:0;background:#f6ecdd;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #8d9b73;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}button,input[type=range]{touch-action:manipulation}button{user-select:none;-webkit-user-select:none}body{min-height:100vh}.app{max-width:1390px;margin:auto;padding:18px 26px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;background:#a95045;color:#fffaf2;border-radius:50%;display:grid;place-content:center;font-size:22px;font-weight:900;transform:rotate(-8deg);box-shadow:inset 0 0 0 4px #a95045,inset 0 0 0 5px #fce2d9}.brand b{font-weight:900;font-size:21px;letter-spacing:-.7px}.brand small{display:block;font-size:10px;letter-spacing:1.9px;font-weight:800;color:#917d70}.top-actions{display:flex;gap:7px}.small-btn,.quiet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:750}.small-btn:hover,.quiet:hover{background:#f0e4d5}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 15px}.intro h1{margin:0;font-size:clamp(26px,3.5vw,39px);font-weight:900;letter-spacing:-1.1px}.intro p{margin:4px 0 0;color:var(--muted);font-size:13px}.version{font-family:monospace;color:var(--muted);font-size:12px;white-space:nowrap}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:14px}.steps div{background:#eadfce;border-radius:9px;padding:10px 8px;text-align:center;font-size:12px;color:#88796d;font-weight:800}.steps div.done{background:#e0e8d7;color:#56664e}.steps div.current{background:#ac594c;color:#fff9ef}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:14px;align-items:start}.panel{border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden}.stage{position:sticky;top:12px}.stage-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.stage-header b{font-size:13px}.view-btns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.view-btns button{background:#efe5d8;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:800}.view-btns button.active{color:white;background:var(--green)}.viewport{height:clamp(370px,46vw,570px);position:relative;background:#d9c2a8;overflow:hidden}canvas#scene{width:100%;height:100%;display:block;touch-action:none;outline:none}.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:#fffaf1ed;border:1px solid #e5d8c8;border-radius:30px;padding:8px 14px;color:#6f6056;font-size:12px;font-weight:700;pointer-events:none}.scene-status{position:absolute;top:12px;left:12px;background:#fffaf1eb;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;pointer-events:none}.stage-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;gap:12px;color:var(--muted);font-size:12px}.stage-footer b{color:var(--green)}.work{padding:20px}.stage-title{font-size:24px;font-weight:900;letter-spacing:-.5px;margin:0 0 5px}.note{color:var(--muted);font-size:12px;line-height:1.65;margin:6px 0 12px}.field{margin:18px 0}.field label,.label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:850;font-size:13px;margin-bottom:8px}.field label span{font-size:12px;color:var(--muted);font-weight:700}.choices{display:flex;flex-wrap:wrap;gap:6px;max-height:185px;overflow:auto;padding:1px}.choice{background:#fffdf8;border:1px solid #ded3c5;border-radius:9px;padding:8px 9px;line-height:1.15;min-height:34px;font-size:12px;display:inline-flex;gap:5px;align-items:center;text-align:left;transition:background .12s}.choice:hover{background:#f9eade}.choice.active{background:#f4ddd2;border-color:#bd7462;box-shadow:inset 0 0 0 1px #bd7462;color:#86463b;font-weight:800}.swatch{width:14px;height:14px;flex:none;border:1px solid #0002;border-radius:50%;display:inline-block}.tools{display:flex;gap:6px;margin:12px 0}.tools button{flex:1;border-radius:9px;background:#eee4d7;padding:10px 6px;font-size:12px;font-weight:800}.tools button.active{background:var(--green);color:white}.tools button:hover{filter:brightness(.95)}.range{width:100%;accent-color:var(--red);margin:0}input[type=color]{width:40px;height:33px;border:0;background:transparent;padding:0;cursor:pointer}.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.subpanel{border:1px solid var(--line);border-radius:12px;background:#fcf4e7;padding:12px;margin-top:14px}.metric{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin:5px 0 8px}.bar{height:8px;background:#e6d9c9;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;width:0;background:#8b9e78;transition:width .1s;border-radius:20px}.bar.warn i{background:#cf8150}.nav{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.primary{background:var(--red);color:#fffaf2;border-radius:10px;flex:1;padding:12px 16px;font-weight:900;box-shadow:0 3px 0 #84443c}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #84443c}.danger{background:#f5ded8;color:#943e35;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800}.rollbtn{width:100%;touch-action:none;min-height:60px;margin-top:13px;background:#a95045;color:white;border-radius:12px;font-size:15px;font-weight:900;box-shadow:0 3px 0 #794033}.rollbtn[disabled]{background:#809473;box-shadow:none}.hidden{display:none!important}.scoretotal{font-size:54px;line-height:1;font-weight:900;letter-spacing:-2.5px;color:var(--red);margin-top:14px}.scoretotal small{font-size:18px;letter-spacing:0}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0}.score{padding:12px;background:#f1e6d7;border-radius:10px}.score b{display:block;font-size:25px}.score small{font-size:11px;color:var(--muted)}.review{font-weight:800;line-height:1.6;margin:10px 0;color:#594c41}.book{margin-top:16px;padding:20px}.book h2{margin:0;font-size:22px}.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.bookitem{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fffdf8;overflow-wrap:anywhere;font-size:11px;min-height:105px}.bookitem b{font-size:13px;display:block;margin:4px 0}.bookitem.lock{background:#eee5d8;color:#84766a}.bookitem img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:7px}.bookitem p{margin:5px 0;line-height:1.6}.bookitem .emoji{font-size:23px}.book-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);color:#fff8ec;background:#453b34;border-radius:22px;padding:12px 17px;font-size:13px;max-width:90vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.foot{text-align:center;color:#a18c7c;font-size:11px;margin:20px 0 2px}.fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#f2e4d1;z-index:2;padding:24px;line-height:1.6}
-@media(max-width:800px){.app{padding:10px 10px 24px}.top{padding-bottom:10px}.brand b{font-size:17px}.brand small{font-size:9px;letter-spacing:.9px}.logo{width:37px;height:37px;font-size:17px}.small-btn{padding:8px;font-size:12px}.intro{margin:15px 0 10px}.intro p{font-size:11px}.version{font-size:10px}.steps{gap:3px;margin-bottom:9px}.steps div{font-size:10px;padding:8px 2px}.layout{display:flex;flex-direction:column;gap:10px}.stage{position:sticky;top:0;z-index:3;width:100%}.work{width:100%;padding:15px}.viewport{height:clamp(275px,76vw,430px)}.stage-header{padding:9px 12px}.stage-footer{padding:9px 12px}.stage-footer{font-size:11px}.hint{font-size:11px;padding:6px 11px;bottom:8px}.scene-status{font-size:11px;top:8px;left:8px}.field{margin:14px 0}.choices{max-height:156px}.choice{min-height:38px}.book{padding:12px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-title{font-size:22px}}
+*{box-sizing:border-box}body{margin:0;background:#f6ecdd;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #8d9b73;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}button,input[type=range]{touch-action:manipulation}button{user-select:none;-webkit-user-select:none}body{min-height:100vh}.app{max-width:1390px;margin:auto;padding:18px 26px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;background:#a95045;color:#fffaf2;border-radius:50%;display:grid;place-content:center;font-size:22px;font-weight:900;transform:rotate(-8deg);box-shadow:inset 0 0 0 4px #a95045,inset 0 0 0 5px #fce2d9}.brand b{font-weight:900;font-size:21px;letter-spacing:-.7px}.brand small{display:block;font-size:10px;letter-spacing:1.9px;font-weight:800;color:#917d70}.top-actions{display:flex;gap:7px}.small-btn,.quiet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:750}.small-btn:hover,.quiet:hover{background:#f0e4d5}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 15px}.intro h1{margin:0;font-size:clamp(26px,3.5vw,39px);font-weight:900;letter-spacing:-1.1px}.intro p{margin:4px 0 0;color:var(--muted);font-size:13px}.version{font-family:monospace;color:var(--muted);font-size:12px;white-space:nowrap}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:14px}.steps div{background:#eadfce;border-radius:9px;padding:10px 8px;text-align:center;font-size:12px;color:#88796d;font-weight:800}.steps div.done{background:#e0e8d7;color:#56664e}.steps div.current{background:#ac594c;color:#fff9ef}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:14px;align-items:start}.panel{border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden}.stage{position:sticky;top:12px}.stage-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.stage-header b{font-size:13px}.view-btns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.view-btns button{background:#efe5d8;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:800}.view-btns button.active{color:white;background:var(--green)}.view-btns button{min-width:31px;min-height:31px}.camera-guide{color:#8b7b6e;background:#f9f1e7;border-top:1px solid var(--line);font-size:11px;padding:9px 13px;line-height:1.45;user-select:none}.choice.visual{padding:5px 8px 5px 5px;min-height:43px}.choice-thumb{width:32px;height:32px;flex:none;border-radius:8px;background:#f2e7d7;display:grid;place-items:center;overflow:hidden;font-size:19px}.choice-thumb img{display:block;width:100%;height:100%;object-fit:contain}.choice.active .choice-thumb{background:#f7e3d8}.choice.visual span:last-child{overflow-wrap:anywhere}.viewport{isolation:isolate}.scene-status,.hint{backdrop-filter:blur(8px)}.viewport{height:clamp(390px,47vw,600px);position:relative;background:#d9c2a8;overflow:hidden}canvas#scene{width:100%;height:100%;display:block;touch-action:none;outline:none}.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:#fffaf1ed;border:1px solid #e5d8c8;border-radius:30px;padding:8px 14px;color:#6f6056;font-size:12px;font-weight:700;pointer-events:none}.scene-status{position:absolute;top:12px;left:12px;background:#fffaf1eb;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;pointer-events:none}.stage-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;gap:12px;color:var(--muted);font-size:12px}.stage-footer b{color:var(--green)}.work{padding:20px}.stage-title{font-size:24px;font-weight:900;letter-spacing:-.5px;margin:0 0 5px}.note{color:var(--muted);font-size:12px;line-height:1.65;margin:6px 0 12px}.field{margin:18px 0}.field label,.label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:850;font-size:13px;margin-bottom:8px}.field label span{font-size:12px;color:var(--muted);font-weight:700}.choices{display:flex;flex-wrap:wrap;gap:6px;max-height:185px;overflow:auto;padding:1px}.choice{background:#fffdf8;border:1px solid #ded3c5;border-radius:9px;padding:8px 9px;line-height:1.15;min-height:34px;font-size:12px;display:inline-flex;gap:5px;align-items:center;text-align:left;transition:background .12s}.choice:hover{background:#f9eade}.choice.active{background:#f4ddd2;border-color:#bd7462;box-shadow:inset 0 0 0 1px #bd7462;color:#86463b;font-weight:800}.swatch{width:14px;height:14px;flex:none;border:1px solid #0002;border-radius:50%;display:inline-block}.tools{display:flex;gap:6px;margin:12px 0}.tools button{flex:1;border-radius:9px;background:#eee4d7;padding:10px 6px;font-size:12px;font-weight:800}.tools button.active{background:var(--green);color:white}.tools button:hover{filter:brightness(.95)}.range{width:100%;accent-color:var(--red);margin:0}input[type=color]{width:40px;height:33px;border:0;background:transparent;padding:0;cursor:pointer}.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.subpanel{border:1px solid var(--line);border-radius:12px;background:#fcf4e7;padding:12px;margin-top:14px}.metric{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin:5px 0 8px}.bar{height:8px;background:#e6d9c9;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;width:0;background:#8b9e78;transition:width .1s;border-radius:20px}.bar.warn i{background:#cf8150}.nav{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.primary{background:var(--red);color:#fffaf2;border-radius:10px;flex:1;padding:12px 16px;font-weight:900;box-shadow:0 3px 0 #84443c}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #84443c}.danger{background:#f5ded8;color:#943e35;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800}.rollbtn{width:100%;touch-action:none;min-height:60px;margin-top:13px;background:#a95045;color:white;border-radius:12px;font-size:15px;font-weight:900;box-shadow:0 3px 0 #794033}.rollbtn[disabled]{background:#809473;box-shadow:none}.hidden{display:none!important}.scoretotal{font-size:54px;line-height:1;font-weight:900;letter-spacing:-2.5px;color:var(--red);margin-top:14px}.scoretotal small{font-size:18px;letter-spacing:0}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0}.score{padding:12px;background:#f1e6d7;border-radius:10px}.score b{display:block;font-size:25px}.score small{font-size:11px;color:var(--muted)}.review{font-weight:800;line-height:1.6;margin:10px 0;color:#594c41}.book{margin-top:16px;padding:20px}.book h2{margin:0;font-size:22px}.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.bookitem{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fffdf8;overflow-wrap:anywhere;font-size:11px;min-height:105px}.bookitem b{font-size:13px;display:block;margin:4px 0}.bookitem.lock{background:#eee5d8;color:#84766a}.bookitem img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:7px}.bookitem p{margin:5px 0;line-height:1.6}.bookitem .emoji{font-size:23px}.book-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);color:#fff8ec;background:#453b34;border-radius:22px;padding:12px 17px;font-size:13px;max-width:90vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.foot{text-align:center;color:#a18c7c;font-size:11px;margin:20px 0 2px}.fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#f2e4d1;z-index:2;padding:24px;line-height:1.6}
+@media(max-width:800px){.app{padding:10px 10px 24px}.top{padding-bottom:10px}.brand b{font-size:17px}.brand small{font-size:9px;letter-spacing:.9px}.logo{width:37px;height:37px;font-size:17px}.small-btn{padding:8px;font-size:12px}.intro{margin:15px 0 10px}.intro p{font-size:11px}.version{font-size:10px}.steps{gap:3px;margin-bottom:9px}.steps div{font-size:10px;padding:8px 2px}.layout{display:flex;flex-direction:column;gap:10px}.stage{position:sticky;top:0;z-index:3;width:100%}.work{width:100%;padding:15px}.viewport{height:clamp(285px,80vw,455px)}.stage-header{padding:9px 12px}.stage-footer{padding:9px 12px}.stage-footer{font-size:11px}.hint{font-size:11px;padding:6px 11px;bottom:8px}.scene-status{font-size:11px;top:8px;left:8px}.field{margin:14px 0}.choices{max-height:156px}.choice{min-height:38px}.book{padding:12px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-title{font-size:22px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo">卷!</div><div><b>ROLL! 生乳捲研究所</b><small>SWISS ROLL LAB</small></div></div><div class="top-actions"><button class="small-btn" id="bookBtn">圖鑑 <b id="bookCount">0/12</b></button><button class="small-btn" id="resetBtn">↻ 重來</button></div></header>
-<div class="intro"><div><h1>今天要捲什麼？</h1><p>做一份甜點，或一份無人敢吃的實驗品。</p></div><span class="version">V4.0</span></div>
+<div class="intro"><div><h1>今天要捲什麼？</h1><p>做一份甜點，或一份無人敢吃的實驗品。</p></div><span class="version">V5.0</span></div>
 <nav class="steps" id="steps"></nav>
 <div class="layout">
-<section class="panel stage"><div class="stage-header"><b id="stageLabel">蛋糕工作台</b><div class="view-btns"><button id="viewDefault" class="active">工作視角</button><button id="viewOrbit">旋轉觀察</button><button id="viewCut" class="hidden">切面</button></div></div><div class="viewport"><canvas id="scene" aria-label="3D 生乳捲工作台" tabindex="0"></canvas><div class="scene-status" id="sceneStatus">原味香草蛋糕</div><div class="hint" id="hint">選擇蛋糕胚口味</div><div id="fallback" class="fallback hidden">3D 畫面無法啟動。請確認瀏覽器支援 WebGL，並重新整理。</div></div><div class="stage-footer"><span id="counterText">蛋糕胚準備中</span><b id="toolStatus">製作中</b></div></section>
+<section class="panel stage"><div class="stage-header"><b id="stageLabel">蛋糕工作台</b><div class="view-btns"><button id="viewZoomOut" title="縮小" aria-label="縮小">−</button><button id="viewZoomIn" title="放大" aria-label="放大">＋</button><button id="viewCenter" title="移回蛋糕中央，保留角度">置中</button><button id="viewCut" class="hidden" aria-pressed="false">切面</button></div></div><div class="viewport"><canvas id="scene" aria-label="3D 生乳捲工作台" tabindex="0"></canvas><div class="scene-status" id="sceneStatus">原味香草蛋糕</div><div class="hint" id="hint">選擇蛋糕胚口味</div><div id="fallback" class="fallback hidden">3D 畫面無法啟動。請確認瀏覽器支援 WebGL，並重新整理。</div></div><div class="stage-footer"><span id="counterText">蛋糕胚準備中</span><b id="toolStatus">製作中</b></div><div class="camera-guide" id="cameraGuide"></div></section>
 <section class="panel work"><h2 class="stage-title" id="title">選擇蛋糕胚</h2><div id="content"></div><div class="nav"><button class="quiet hidden" id="backBtn">上一步</button><button class="primary" id="nextBtn">下一步 →</button></div></section>
 </div>
 <section id="bookPanel" class="panel book hidden"><div class="book-head"><h2>生乳捲圖鑑</h2><button class="quiet" id="closeBook">關閉</button></div><div class="tools"><button id="achTab" class="active">配方圖鑑</button><button id="recordTab">我的作品</button></div><p id="bookInfo" class="note"></p><div id="bookGrid" class="bookgrid"></div></section>
@@ -36,7 +36,7 @@ function stored(key,fallback){try{let x=JSON.parse(localStorage.getItem(key));re
 const archive=stored('rollv3-archive',stored('rollrecords',[]).slice(0,24)), unlocked=new Set(stored('rollv3-achievements',[]));
 function saveStore(){try{localStorage.setItem('rollv3-achievements',JSON.stringify([...unlocked]));localStorage.setItem('rollv3-archive',JSON.stringify(archive))}catch{toast('本機儲存空間不足，部分作品可能無法保存')}}
 function fresh(){return {step:0,cake:cakes[0][0],color:null,thickness:3,pattern:'純色',cream:creams[0][0],nozzle:1,tool:'cream',fill:ingredients[0][0],fillSize:1,dabs:[],fillings:[],decor:[],topping:toppings[0][0],size:1,powder:powders[0][0],progress:0,damage:0,spill:0,tightness:60,review:null}}
-let st=fresh(), view='work', tab='ach', undoStack=[], toastTimer;
+let st=fresh(), view='free', tab='ach', undoStack=[], toastTimer;
 const titles=['選擇蛋糕胚','親手擠奶油＆放內餡','親手捲起來','外觀裝飾','作品鑑定'];
 const short=['蛋糕胚','奶油＆內餡','捲製','裝飾','評分'];
 function cakeColor(){return st.color==='rainbow'?'#e5ae91':st.color||lookup(cakes,st.cake)[1]}
@@ -65,17 +65,24 @@ function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clea
 function captureUndo(){undoStack.push(JSON.stringify({dabs:st.dabs,fillings:st.fillings,decor:st.decor,powder:st.powder}));if(undoStack.length>22)undoStack.shift()}
 function undo(){if(!undoStack.length)return toast('沒有可復原的操作');Object.assign(st,JSON.parse(undoStack.pop()));refresh();dirty=true;geomDirty=true}
 function mark(){dirty=true;geomDirty=true;refreshMetrics()}
-function setStage(n){active=null;hold=false;st.step=n;view='work';undoStack=[];if(n===1)st.tool='cream';if(n===3)st.tool='decor';setCamera();if(n===4&&!st.review)judge();renderUI();dirty=true;geomDirty=true;if(innerWidth<=800)$('steps').scrollIntoView({block:'start',behavior:'smooth'})}
-function resetRoll(){st.progress=0;st.damage=0;st.spill=0;st.review=null;if(view==='cut'){view='work';setCamera();renderUI()}}
+function setStage(n){cancelInteraction();hold=false;st.step=n;if(n<3)view='free';undoStack=[];if(n===1)st.tool='cream';if(n===3)st.tool='decor';setCamera();if(n===4&&!st.review)judge();renderUI();dirty=true;geomDirty=true;if(innerWidth<=800)$('steps').scrollIntoView({block:'start',behavior:'smooth'})}
+function resetRoll(){st.progress=0;st.damage=0;st.spill=0;st.review=null;if(view==='cut'){view='free';setCamera();renderUI()}}
 function next(){if(st.step===1&&!st.dabs.length){toast('先在蛋糕上親手擠一點奶油！');return}if(st.step===2&&st.progress<100)return toast('蛋糕還沒有捲完喔');if(st.step===4){st=fresh();setStage(0);return}setStage(st.step+1)}
 function back(){if(st.step===0)return;if(st.step===2){resetRoll();setStage(1)}else if(st.step===3){resetRoll();st.decor=[];st.powder=powders[0][0];setStage(2)}else if(st.step<4)setStage(st.step-1)}
-function choiceList(id,items,sel,fn,emoji=false){let el=$(id);if(!el)return;el.replaceChildren();for(let item of items){let [name,color,icon]=item;let b=document.createElement('button');b.type='button';b.className='choice'+(name===sel?' active':'');b.setAttribute('aria-pressed',name===sel?'true':'false');if(emoji&&icon)b.append(document.createTextNode(icon+' '));else if(color){let c=document.createElement('i');c.className='swatch';c.style.background=color==='rainbow'?'linear-gradient(90deg,#e9a2b0,#efc486,#a5c986,#83b8d9,#b59bd0)':color;b.append(c)}b.append(document.createTextNode(name));b.onclick=()=>{let y=el.scrollTop;fn(item);renderUI();if($(id))$(id).scrollTop=y;dirty=true;geomDirty=true};el.append(b)}}
+function choiceList(id,items,sel,fn,emoji=false){
+ let el=$(id);if(!el)return;el.replaceChildren();let visual=['cakes','creams','fills','toppings'].includes(id);
+ for(let item of items){let [name,color,icon]=item;let b=document.createElement('button');b.type='button';b.className='choice'+(visual?' visual':'')+(name===sel?' active':'');b.setAttribute('aria-pressed',name===sel?'true':'false');
+  if(visual){let preview=document.createElement('span');preview.className='choice-thumb';if(icon)preview.textContent=icon;else preview.style.background=color||'#f2e7d7';b.append(preview);requestThumb(id,item,preview)}
+  else if(emoji&&icon)b.append(document.createTextNode(icon+' '));else if(color){let c=document.createElement('i');c.className='swatch';c.style.background=color==='rainbow'?'linear-gradient(90deg,#e9a2b0,#efc486,#a5c986,#83b8d9,#b59bd0)':color;b.append(c)}
+  let label=document.createElement('span');label.textContent=name;b.append(label);b.onclick=()=>{let y=el.scrollTop;fn(item);renderUI();if($(id))$(id).scrollTop=y;dirty=true;geomDirty=true};el.append(b)
+ }
+}
 function htmlField(label,inside){return '<div class="field"><div class="label">'+label+'</div>'+inside+'</div>'}
 function controlRange(id,min,max,value){return '<input class="range" type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+value+'">'}
 function renderUI(){
  $('steps').innerHTML=short.map((x,i)=>'<div class="'+(i===st.step?'current':i<st.step?'done':'')+'">'+(i+1)+'. '+x+'</div>').join('');
  $('title').textContent=titles[st.step];$('stageLabel').textContent=st.step===4?'成品展示台':'蛋糕工作台';$('backBtn').classList.toggle('hidden',st.step===0||st.step===4);$('nextBtn').textContent=['下一步・選奶油 →','開始捲製 →','完成捲製・裝飾 →','完成・請評審試吃 →','再做一份 ↻'][st.step];$('nextBtn').disabled=st.step===2&&st.progress<100;
- $('viewDefault').classList.toggle('active',view==='work');$('viewOrbit').classList.toggle('active',view==='orbit');$('viewCut').classList.toggle('hidden',st.step<2||st.progress<100);$('viewCut').classList.toggle('active',view==='cut');
+ $('viewCut').classList.toggle('hidden',st.step<2||st.progress<100);$('viewCut').classList.toggle('active',view==='cut');$('viewCut').setAttribute('aria-pressed',view==='cut'?'true':'false');$('viewCut').textContent=view==='cut'?'完整':'切面';
  let out='';
  if(st.step===0){
  out='<p class="note">選味道、顏色與厚度。口味不必和顏色一致。</p>'+htmlField('蛋糕口味','<div class="choices" id="cakes"></div>')+htmlField('蛋糕顏色','<div class="choices" id="colors"></div><div class="inline" style="margin-top:8px"><input type="color" id="custom" aria-label="自訂顏色" value="'+cakeColor()+'"><small>自訂色</small></div>')+htmlField('蛋糕厚度 <span id="thickLabel">'+['','薄','偏薄','標準','厚','超厚'][st.thickness]+'</span>',controlRange('thickness',1,5,st.thickness));
@@ -86,7 +93,7 @@ function renderUI(){
  else{out+=htmlField('內餡（選好後點蛋糕即可放置）','<div class="choices" id="fills"></div>')+htmlField('食材份量','<div class="tools">'+['小份','標準','大份'].map((n,i)=>'<button id="fillSize'+i+'" class="'+(st.fillSize===i?'active':'')+'">'+n+'</button>').join('')+'</div>')+'<p class="note">按住拖曳可連續放置。份量會改變食材模型與爆餡風險。</p>'}
  out+='<div class="subpanel"><div class="metric"><span>奶油用量</span><span id="creamMetric"></span></div><div class="bar" id="creamBar"><i></i></div><div class="metric"><span>奶油分布</span><span id="coverageMetric"></span></div><div class="bar" id="coverageBar"><i></i></div><div class="metric"><span>內餡</span><span id="fillMetric"></span></div><div class="inline"><button class="quiet" id="undoBtn">↶ 復原</button><button class="danger" id="clearBtn">清除'+(st.tool==='fill'?'內餡':'奶油')+'</button></div></div>';
  }else if(st.step===2){
- out='<p class="note">在工作台上向左慢慢拖動蛋糕，鬆手可以再繼續捲。速度太快容易裂開，太多內餡可能擠出來。</p><div class="subpanel"><div class="metric"><span>捲製進度</span><span id="rollMetric"></span></div><div class="bar" id="rollBar"><i></i></div><div class="metric"><span>蛋糕狀態</span><span id="rollHealth"></span></div><div class="bar" id="healthBar"><i></i></div><p class="note" id="rollWarning"></p></div><button class="rollbtn" id="rollHold" '+(st.progress>=100?'disabled':'')+'>按住慢慢捲（或拖曳蛋糕）</button><div class="field"><label>捲緊程度 <span id="tightLabel">'+st.tightness+'%</span></label>'+controlRange('tightness',20,100,st.tightness)+'</div><div class="inline"><button class="quiet" id="retryRoll">重新捲這條蛋糕</button></div>';
+ out='<p class="note">沿著蛋糕上的捲製箭頭慢慢拖動，鬆手可以再繼續捲。速度太快容易裂開，太多內餡可能擠出來。</p><div class="subpanel"><div class="metric"><span>捲製進度</span><span id="rollMetric"></span></div><div class="bar" id="rollBar"><i></i></div><div class="metric"><span>蛋糕狀態</span><span id="rollHealth"></span></div><div class="bar" id="healthBar"><i></i></div><p class="note" id="rollWarning"></p></div><button class="rollbtn" id="rollHold" '+(st.progress>=100?'disabled':'')+'>按住慢慢捲（或拖曳蛋糕）</button><div class="field"><label>捲緊程度 <span id="tightLabel">'+st.tightness+'%</span></label>'+controlRange('tightness',20,100,st.tightness)+'</div><div class="inline"><button class="quiet" id="retryRoll">重新捲這條蛋糕</button></div>';
  }else if(st.step===3){
  out='<p class="note">選裝飾後直接點擊生乳捲，決定擺放位置。可以放很多種，不需要照食譜。</p>'+htmlField('裝飾','<div class="choices" id="toppings"></div>')+htmlField('裝飾大小','<div class="tools"><button id="size0" class="'+(st.size===0?'active':'')+'">小</button><button id="size1" class="'+(st.size===1?'active':'')+'">中</button><button id="size2" class="'+(st.size===2?'active':'')+'">大</button></div>')+htmlField('表面撒粉','<div class="choices" id="powders"></div>')+'<div class="inline"><button class="quiet" id="undoBtn">↶ 復原</button><button class="danger" id="clearBtn">清除裝飾</button></div>';
  }else{let q=st.review;out='<div class="scoretotal">'+q.total+' <small>/ 100</small></div><div class="review">'+q.comment+'</div><div class="resultgrid">'+[['捲製技巧',q.roll],['奶油與內餡',q.cream],['味覺想像',q.taste],['外觀創意',q.look]].map(([name,n])=>'<div class="score"><b>'+n+'</b><small>'+name+'</small></div>').join('')+'</div><div class="subpanel"><b>'+q.name+'</b><p class="note">'+q.recipe+'</p><p class="note">'+(q.newUnlock.length?'新圖鑑：'+q.newUnlock.join('、'):'這次沒有解鎖限定配方，作品仍已收藏。')+'</p></div><div class="inline" style="margin-top:12px"><button id="saveImage" class="quiet">下載作品圖片</button><button id="showBook" class="quiet">查看圖鑑</button></div>'}
@@ -96,7 +103,7 @@ function renderUI(){
  choiceList('colors',palette,palette.find(p=>p[1]===st.color)?.[0],([,color])=>st.color=color);
  $('custom').oninput=e=>{st.color=e.target.value;dirty=true;geomDirty=true;refreshMetrics()};$('thickness').oninput=e=>{st.thickness=+e.target.value;$('thickLabel').textContent=['','薄','偏薄','標準','厚','超厚'][st.thickness];dirty=true;geomDirty=true};
  }else if(st.step===1){
- $('creamTool').onclick=()=>{st.tool='cream';view='work';renderUI();setCamera()};$('spreadTool').onclick=()=>{st.tool='spread';view='work';renderUI();setCamera()};$('fillTool').onclick=()=>{st.tool='fill';view='work';renderUI();setCamera()};
+ $('creamTool').onclick=()=>{st.tool='cream';hideTools();renderUI()};$('spreadTool').onclick=()=>{st.tool='spread';hideTools();renderUI()};$('fillTool').onclick=()=>{st.tool='fill';hideTools();renderUI()};
  if(st.tool==='cream'){choiceList('creams',creams,st.cream,([name])=>{st.cream=name});for(let i=0;i<3;i++)$('noz'+i).onclick=()=>{st.nozzle=i;renderUI()}}
  else if(st.tool==='fill'){choiceList('fills',ingredients,st.fill,([name])=>{st.fill=name},true);for(let i=0;i<3;i++)$('fillSize'+i).onclick=()=>{st.fillSize=i;renderUI()}}
  $('undoBtn').onclick=undo;$('clearBtn').onclick=()=>{captureUndo();if(st.tool!=='fill')st.dabs=[];else st.fillings=[];mark()};
@@ -110,7 +117,8 @@ function bar(id,p,warn=false){let e=$(id);if(e){e.querySelector('i').style.width
 function refreshMetrics(){
  let v=stats(),over=loadRisk();
  $('sceneStatus').textContent=[st.cake+'蛋糕胚',st.tool==='cream'?'擠花袋：'+st.cream:st.tool==='spread'?'抹刀：手動抹奶油':'內餡：'+st.fill,st.progress>=100?'捲製完成':'捲製 '+Math.floor(st.progress)+'%',st.topping+'・'+st.decor.length+' 件',st.review?.name||'成品'][st.step];
- $('hint').textContent=view==='cut'?'中央切面・保留你放入的奶油和內餡':view==='orbit'?'拖動旋轉視角': ['選擇口味與顏色','按住拖動：'+(st.tool==='cream'?'擠出奶油':st.tool==='spread'?'抹平奶油':'放入選定內餡'),'在蛋糕上向左拖動，或按住下方按鈕', '點擊蛋糕表面放置裝飾','旋轉觀察，或下載你的作品'][st.step];
+ $('hint').textContent=view==='cut'?'切面模式・從各個角度觀察': ['選擇口味與顏色','按住拖動：'+(st.tool==='cream'?'擠出奶油':st.tool==='spread'?'抹平奶油':'放入選定內餡'),'沿箭頭拖動蛋糕，或按住下方按鈕', '輕點放置裝飾，拖曳旋轉','旋轉觀察，或下載你的作品'][st.step];
+ $('cameraGuide').textContent=(isTouchDevice()?'單指拖空白處／雙指拖動旋轉・雙指捏合縮放':'拖空白處／右鍵拖動旋轉・滾輪縮放・中鍵平移');
  $('counterText').textContent=['厚度：'+['','薄','偏薄','標準','厚','超厚'][st.thickness],'奶油 '+Math.round(v.mass)+' 單位 / 內餡 '+v.fill+' 塊','捲製 '+Math.floor(st.progress)+'%','裝飾 '+st.decor.length+' 件','已收錄作品'][st.step];
  $('toolStatus').textContent=st.step===2?(st.damage>18?'出現裂痕':st.spill>18?'餡料溢出':st.progress>=100?'捲製完成':'捲製中'):st.step===1?(over>0.45?'注意爆餡！':'自由製作'):st.step===4?'鑑定完成':'自由製作';
  if($('creamMetric')){$('creamMetric').textContent=Math.round(v.mass)+' / 建議 35–95';$('coverageMetric').textContent=Math.round(v.coverage)+'%';$('fillMetric').textContent=v.fill+' 塊';bar('creamBar',v.mass/95*100,v.mass>110);bar('coverageBar',v.coverage)}
@@ -139,35 +147,68 @@ function openBook(t='ach'){tab=t;$('bookPanel').classList.remove('hidden');drawB
 function drawBook(){let grid=$('bookGrid');grid.replaceChildren();$('achTab').classList.toggle('active',tab==='ach');$('recordTab').classList.toggle('active',tab==='record');
  $('bookInfo').textContent=tab==='ach'?'已解鎖 '+unlocked.size+' / '+recipes.length+' 種特殊配方。使用提示找出你的下一個實驗。':'成品與分數儲存在這個瀏覽器。最多保存 24 件近期作品。';
  if(tab==='ach'){for(let [id,name,hint] of recipes){let el=document.createElement('div');el.className='bookitem'+(!unlocked.has(id)?' lock':'');let a=document.createElement('div');a.className='emoji';a.textContent=unlocked.has(id)?'🍰':'🔒';let b=document.createElement('b');b.textContent=name;let p=document.createElement('p');p.textContent=hint;el.append(a,b,p);grid.append(el)}}else{if(!archive.length){grid.textContent='尚無作品，完成一份生乳捲就能開始收藏。';return}for(let r of archive){let el=document.createElement('div');el.className='bookitem';if(r.img){let image=document.createElement('img');image.src=r.img;image.alt=r.name;el.append(image)}let b=document.createElement('b');b.textContent=r.name+'・'+r.score+' 分';let p=document.createElement('p');p.textContent=r.recipe;let d=document.createElement('small');d.textContent=r.date;el.append(b,p,d);grid.append(el)}}}
-$('nextBtn').onclick=next;$('backBtn').onclick=back;$('resetBtn').onclick=()=>{if(st.step>0&&st.step<4&&!confirm('確定重開？這份尚未完成的作品會消失。'))return;st=fresh();setStage(0);toast('重新開始')};$('viewDefault').onclick=()=>{view='work';setCamera();renderUI();mark()};$('viewOrbit').onclick=()=>{view='orbit';setCamera();renderUI();mark()};$('viewCut').onclick=()=>{if(st.progress>=100){view='cut';setCamera();renderUI();mark()}};$('bookBtn').onclick=()=>openBook();$('closeBook').onclick=()=>$('bookPanel').classList.add('hidden');$('achTab').onclick=()=>{tab='ach';drawBook()};$('recordTab').onclick=()=>{tab='record';drawBook()};
+$('nextBtn').onclick=next;$('backBtn').onclick=back;$('resetBtn').onclick=()=>{if(st.step>0&&st.step<4&&!confirm('確定重開？這份尚未完成的作品會消失。'))return;st=fresh();setStage(0);toast('重新開始')};$('viewZoomOut').onclick=()=>changeZoom(1.16);$('viewZoomIn').onclick=()=>changeZoom(1/1.16);$('viewCenter').onclick=()=>{panOffset.set(0,0,0);setCamera()};$('viewCut').onclick=()=>{if(st.progress>=100){view=view==='cut'?'free':'cut';renderUI();mark()}};$('bookBtn').onclick=()=>openBook();$('closeBook').onclick=()=>$('bookPanel').classList.add('hidden');$('achTab').onclick=()=>{tab='ach';drawBook()};$('recordTab').onclick=()=>{tab='record';drawBook()};
 // Three-dimensional sponge surface, curled along an adjustable spiral.
-let scene,camera,renderer,world,food,bag,spatula,plate,board,dirty=true,active=null,hold=false,nowPrev=0,orbitAngle=.78,orbitHeight=4.8,zoom=1;
+let scene,camera,renderer,world,food,bag,spatula,plate,board,spongeMesh,rollArrow,dirty=true,active=null,hold=false,nowPrev=0,orbitAngle=.29,orbitElevation=.95,zoom=1;
+const panOffset=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),pointers=new Map();let multiGesture=null,lastPointerKind='mouse',canvasSize={w:0,h:0};
+function isTouchDevice(){return lastPointerKind==='touch'||(typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches)}
 const geos={},mats={},qtmp=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),dummy=new THREE.Object3D();
 function mat(c,rough=.85){let k=(c?.isColor?'#'+c.getHexString():String(c))+'|'+rough;return mats[k]??(mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:rough}))}
 function geo(type){if(geos[type])return geos[type];let g;if(type==='cube')g=new THREE.BoxGeometry(1,1,1);else if(type==='ring')g=new THREE.TorusGeometry(.38,.16,8,18);else if(type==='chunk')g=new THREE.IcosahedronGeometry(.62,1);else if(type==='half')g=new THREE.SphereGeometry(.5,24,12,0,Math.PI*2,0,Math.PI/2);else if(type==='cone')g=new THREE.ConeGeometry(.5,1,24);else if(type==='cylinder')g=new THREE.CylinderGeometry(.5,.5,1,20);else if(type==='tiny')g=new THREE.SphereGeometry(.5,8,5);else g=new THREE.SphereGeometry(.5,16,10);return geos[type]=g}
 function addMesh(parent,geometry,material,x,y,z,sx=1,sy=1,sz=1){let m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function makeTexture(){let c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#fff9f0';ctx.fillRect(0,0,512,512);for(let i=0;i<7600;i++){let x=rand(i*5)*512,y=rand(i*5+1)*512,r=.45+rand(i*5+2)*2.45;ctx.fillStyle=i%4===0?'#6e503442':i%3===0?'#9b795127':'#ffffff8a';ctx.beginPath();ctx.ellipse(x,y,r,r*(.48+rand(i)*.42),rand(i)*6,0,Math.PI*2);ctx.fill();if(i%5===0){ctx.fillStyle='#ffffff84';ctx.beginPath();ctx.ellipse(x+.6,y-.5,r*.76,r*.24,rand(i)*6,0,Math.PI*2);ctx.fill()}}let t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
-let spongeMat;
+let spongeMat,crumbTexture;
+function woodTexture(){
+ let c=document.createElement('canvas');c.width=512;c.height=256;let ctx=c.getContext('2d'),image=ctx.createImageData(c.width,c.height);
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){let f=y*.19+Math.sin(x*.011+y*.024)*2.1+Math.sin(x*.041)*.68,grain=Math.sin(f)*4+Math.sin(f*2.9)*1.8+Math.sin(y*.89+x*.018)*1.4,n=(rand(x+y*c.width)-.5)*3.4,k=(y*c.width+x)*4;image.data[k]=224+grain+n;image.data[k+1]=186+grain*.93+n;image.data[k+2]=142+grain*.79+n;image.data[k+3]=255}
+ ctx.putImageData(image,0,0);let t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;
+}
+function contactTexture(){let c=document.createElement('canvas');c.width=c.height=128;let ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,5,64,64,63);g.addColorStop(0,'#5e43304a');g.addColorStop(.35,'#5e433033');g.addColorStop(.72,'#5e433010');g.addColorStop(1,'#5e433000');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
+let softContact;
 function init3D(){
- scene=new THREE.Scene();scene.background=new THREE.Color('#e5cfb7');camera=new THREE.OrthographicCamera(-4,4,3,-3,.1,60);
- renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
- const hemi=new THREE.HemisphereLight(0xfffbf3,0xc3b2a0,1.9);scene.add(hemi);let light=new THREE.DirectionalLight(0xfff7e7,2.0);light.position.set(-4,8,6);light.castShadow=true;light.shadow.mapSize.set(1024,1024);Object.assign(light.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.1,far:20});light.shadow.bias=-.001;scene.add(light);let rim=new THREE.DirectionalLight(0xffefe1,.65);rim.position.set(5,4,-5);scene.add(rim);
+ scene=new THREE.Scene();scene.background=new THREE.Color('#eaded0');scene.fog=new THREE.Fog('#eaded0',17,55);camera=new THREE.PerspectiveCamera(37,1,.045,80);
+ renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,isTouchDevice()?1.55:2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;
+ const hemi=new THREE.HemisphereLight(0xfffbf5,0xd2c3b3,1.45);scene.add(hemi);
+ let light=new THREE.DirectionalLight(0xfff4e6,2.35);light.position.set(-4.8,8.5,5.7);light.castShadow=true;let shadowRes=isTouchDevice()?1024:2048;light.shadow.mapSize.set(shadowRes,shadowRes);Object.assign(light.shadow.camera,{left:-5.8,right:5.8,top:5.8,bottom:-5.8,near:.5,far:24});light.shadow.bias=-.0003;light.shadow.normalBias=.025;light.shadow.radius=3;scene.add(light);
+ let fillLight=new THREE.DirectionalLight(0xe9f1ff,.75);fillLight.position.set(4,5,3);scene.add(fillLight);let rim=new THREE.DirectionalLight(0xffefe1,1.1);rim.position.set(1,6,-6);scene.add(rim);
  world=new THREE.Group();scene.add(world);food=new THREE.Group();scene.add(food);
- addMesh(world,geo('cube'),mat('#d4ad83'),0,-.31,0,25,.5,20);
+ let counter=addMesh(world,geo('cube'),mat('#e7d6bd',.90),0,-.31,0,48,.5,48);counter.castShadow=false;
+ let shadowMat=new THREE.MeshBasicMaterial({map:contactTexture(),transparent:true,depthWrite:false,opacity:.8});softContact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),shadowMat);softContact.rotation.x=-Math.PI/2;softContact.position.set(0,.043,0);softContact.renderOrder=1;world.add(softContact);
  // A wooden work board and baking parchment, visible along the cake's edges.
- board=new THREE.Group();world.add(board);addMesh(board,geo('cube'),mat('#b4835c'),0,-.12,0,5.85,.21,3.65);
- addMesh(board,geo('cube'),mat('#e0bb8e'),0,-.002,0,5.76,.035,3.55);
- for(let i=0;i<22;i++){let z=-1.68+i*.155;let line=addMesh(board,geo('cube'),mat(i%3===0?'#c59b72':'#d4ad83'),0,.018,z,5.64,.003,.012+rand(i)*.009);line.castShadow=false}
- addMesh(board,geo('cube'),mat('#fff4de'),0,.03,0,5.13,.018,2.76);
- plate=new THREE.Group();world.add(plate);const ceramic=mat('#f2eadc',.36);addMesh(plate,new THREE.CylinderGeometry(1,1.02,.10,80),ceramic,0,-.08,0,2.37,1,1.65);addMesh(plate,new THREE.CylinderGeometry(.96,.98,.045,80),mat('#fff8ee',.42),0,-.008,0,2.37,1,1.65);let rimPlate=addMesh(plate,new THREE.TorusGeometry(1,.027,12,80),ceramic,0,.023,0,2.28,1.55,1);rimPlate.rotation.x=-Math.PI/2;plate.visible=false;
- spongeMat=new THREE.MeshStandardMaterial({map:makeTexture(),vertexColors:true,roughness:.92,side:THREE.DoubleSide});
+ board=new THREE.Group();world.add(board);
+ let woodMap=woodTexture(),woodMat=new THREE.MeshStandardMaterial({map:woodMap,color:'#d9b78c',roughness:.74}),boardSide=mat('#ac7d4f',.75);
+ addMesh(board,specialGeo('rounded'),boardSide,0,-.115,0,5.86,.23,3.62);
+ addMesh(board,specialGeo('rounded'),woodMat,0,.002,0,5.86,.038,3.62);
+ let paperMat=new THREE.MeshStandardMaterial({color:'#fffaf0',roughness:.99});
+ let paper=addMesh(board,geo('cube'),paperMat,0,.028,0,5.15,.014,2.76);paper.castShadow=false;
+ plate=new THREE.Group();world.add(plate);const ceramic=new THREE.MeshPhysicalMaterial({color:'#f7f1e7',roughness:.29,clearcoat:.38,clearcoatRoughness:.24});addMesh(plate,new THREE.CylinderGeometry(1,1.02,.10,80),ceramic,0,-.08,0,2.37,1,1.65);addMesh(plate,new THREE.CylinderGeometry(.96,.98,.045,80),mat('#fff8ee',.42),0,-.008,0,2.37,1,1.65);let rimPlate=addMesh(plate,new THREE.TorusGeometry(1,.027,12,80),ceramic,0,.023,0,2.28,1.55,1);rimPlate.rotation.x=-Math.PI/2;plate.visible=false;
+ rollArrow=new THREE.Group();world.add(rollArrow);let arrowmat=mat('#a95045',.7);addMesh(rollArrow,geo('cube'),arrowmat,-.23,.02,0,.46,.035,.10);let tip=addMesh(rollArrow,geo('cone'),arrowmat,-.54,.02,0,.24,.29,.24);tip.rotation.z=Math.PI/2;tip.scale.z=.62;rollArrow.visible=false;
+ crumbTexture=makeTexture();let crumbBump=crumbTexture.clone();crumbBump.colorSpace=THREE.NoColorSpace;crumbBump.needsUpdate=true;spongeMat=new THREE.MeshStandardMaterial({map:crumbTexture,bumpMap:crumbBump,bumpScale:.018,vertexColors:true,roughness:.87,side:THREE.DoubleSide});
  bag=new THREE.Group();scene.add(bag);let body=addMesh(bag,geo('cone'),mat('#fff8e9'),0,.63,0,.65,1.12,.65);body.rotation.z=Math.PI;addMesh(bag,geo('cone'),mat('#b9b2a4',.4),0,.07,0,.18,.30,.18).rotation.z=Math.PI;addMesh(bag,geo('sphere'),mat('#e7c5a4'),0,1.18,0,.46,.16,.46);bag.rotation.z=-.26;bag.visible=false;
  spatula=new THREE.Group();scene.add(spatula);let blade=addMesh(spatula,geo('cube'),mat('#c7c9c6',.24),0,.035,0,.48,.035,.28);blade.rotation.z=-.08;let stem=addMesh(spatula,geo('cylinder'),mat('#a2a6a4',.25),.28,.11,0,.06,.29,.06);stem.rotation.z=-1.2;let grip=addMesh(spatula,geo('sphere'),mat('#a66b4a',.65),.51,.21,0,.46,.11,.13);grip.rotation.z=.34;spatula.visible=false;
- const c=$('scene');c.addEventListener('pointerdown',pointerDown);c.addEventListener('pointermove',pointerMove);c.addEventListener('pointerup',pointerUp);c.addEventListener('pointercancel',pointerUp);c.addEventListener('lostpointercapture',pointerUp);c.addEventListener('pointerleave',()=>{if(!active&&bag){bag.visible=false;if(spatula)spatula.visible=false;dirty=true}});c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('wheel',e=>{if(view!=='orbit')return;e.preventDefault();zoom=clamp(zoom*(e.deltaY>0?1.08:.92),.65,1.65);resize()},{passive:false});
- window.addEventListener('resize',resize);new ResizeObserver(resize).observe(c);setCamera();requestAnimationFrame(loop);
+ const c=$('scene');c.addEventListener('pointerdown',pointerDown);c.addEventListener('pointermove',pointerMove);c.addEventListener('pointerup',pointerUp);c.addEventListener('pointercancel',pointerCancel);c.addEventListener('lostpointercapture',pointerCancel);c.addEventListener('pointerleave',()=>{if(!active)hideTools()});c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(clamp(e.deltaY,-220,220)*.0015))},{passive:false});
+ c.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key)){e.preventDefault();if(e.key==='+'||e.key==='=')changeZoom(.88);else if(e.key==='-')changeZoom(1.13);else orbitBy((e.key==='ArrowLeft'?18:e.key==='ArrowRight'?-18:0),(e.key==='ArrowUp'?18:e.key==='ArrowDown'?-18:0))}});
+ window.addEventListener('resize',resize);if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(c);resize();requestAnimationFrame(loop);
 }
-function resize(){if(!renderer)return;let c=$('scene'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);const a=w/h, span=(view==='cut'?2.7:st.step>=3||st.progress>=100?3.5:4.8)*zoom;camera.top=Math.max(span/2,(view==='cut'?1.5:st.step>=3||st.progress>=100?2.25:3.05)/a);camera.bottom=-camera.top;camera.left=-camera.top*a;camera.right=camera.top*a;camera.updateProjectionMatrix();dirty=true}
-function setCamera(){if(!camera)return;zoom=1;if(bag)bag.visible=false;if(spatula)spatula.visible=false;if(view==='cut'){camera.position.set(0,2.85,9.8);camera.lookAt(0,params().centerY,.0);resize();return}else if(view==='orbit')camera.position.set(Math.sin(orbitAngle)*8,orbitHeight,Math.cos(orbitAngle)*8);else if(st.step<=1)camera.position.set(0,8.3,5.2);else if(st.step===2&&st.progress<100)camera.position.set(3.2,5.2,7.8);else camera.position.set(3.8,3.7,7.5);camera.lookAt(0,.32,0);resize()}
+function cameraDistance(){
+ const aspect=camera?.aspect||1,done=st.step>=3||st.progress>=100;
+ // Keep the same angular view and relative zoom throughout the five stages.
+ const half=Math.max(done?1.60:2.12,(done?2.12:3.05)/aspect);
+ return (half/Math.tan(37*Math.PI/360)+.75)*zoom;
+}
+function resize(){if(!renderer||!camera)return;let c=$('scene'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
+ if(w!==canvasSize.w||h!==canvasSize.h){renderer.setSize(w,h,false);canvasSize={w,h};camera.aspect=w/h;camera.updateProjectionMatrix()}setCamera();
+}
+function setCamera(){
+ if(!camera)return;const done=st.step>=3||st.progress>=100;
+ cameraTarget.set(0,done?.62:.22,0).add(panOffset);
+ let d=cameraDistance(),co=Math.cos(orbitElevation);camera.position.set(cameraTarget.x+Math.sin(orbitAngle)*co*d,cameraTarget.y+Math.sin(orbitElevation)*d,cameraTarget.z+Math.cos(orbitAngle)*co*d);camera.lookAt(cameraTarget);camera.updateMatrixWorld(true);dirty=true;
+}
+function orbitBy(dx,dy){orbitAngle=(orbitAngle-dx*.009+Math.PI*4)%(Math.PI*2);orbitElevation=clamp(orbitElevation+dy*.0075,.17,1.535);hideTools();setCamera()}
+function changeZoom(f){zoom=clamp(zoom*f,.40,2.7);hideTools();setCamera()}
+function panBy(dx,dy){if(!camera)return;let unit=cameraDistance()*2*Math.tan(37*Math.PI/360)/Math.max(1,canvasSize.h),right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),upCam=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);panOffset.addScaledVector(right,-dx*unit).addScaledVector(upCam,dy*unit);panOffset.clampScalar(-3.8,3.8);hideTools();setCamera()}
+function hideTools(){if(bag)bag.visible=false;if(spatula)spatula.visible=false;dirty=true}
+function cancelInteraction(){active=null;multiGesture=null;pointers.clear();hold=false;hideTools()}
 function releaseFood(){for(let o of food.children){o.traverse(n=>{if(n.userData.dynamic&&n.geometry)n.geometry.dispose();if(n.isInstancedMesh)n.dispose()})}food.clear()}
 function params(){
  const progress=st.step<2?0:st.progress/100,t=thick(),v=stats(),pitch=t+.115+Math.min(.155,v.mass*.00098+v.fillLoad*.0023)+(100-st.tightness)*.00095,r0=Math.max(.095,t*.64)+Math.min(.11,v.fillLoad*.002+v.mass*.00038),b=pitch/(2*Math.PI),rLen=S*progress;
@@ -187,7 +228,7 @@ function path(s,A){
 function frontZ(){return view==='cut'?0:W/2}
 function sponge(A){
  const N=158,positions=[],colors=[],uvs=[],indices=[],base=new THREE.Color(cakeColor()),bands=['#f4a9ae','#efcb83','#aace9e','#97c9da','#bba4d0','#e9a2ba'].map(x=>new THREE.Color(x)),endZ=frontZ(),startZ=-W/2;
- function cAt(s,face,z){let c=st.color==='rainbow'?bands[Math.min(bands.length-1,Math.floor(s/S*bands.length))].clone():base.clone();if(face===1)c.lerp(new THREE.Color('#ae6f3c'),.19).multiplyScalar(.90);else if(face>1)c.lerp(new THREE.Color('#ffecd0'),.07);else c.multiplyScalar(1.04);return c.multiplyScalar(1+(rand(Math.round(s*99)+face*47)-.5)*.044)}
+ function cAt(s,face,z){let c=st.color==='rainbow'?bands[Math.min(bands.length-1,Math.floor(s/S*bands.length))].clone():base.clone();if(face===1)c.lerp(new THREE.Color('#a76a35'),.23).multiplyScalar(.91);else if(face>1)c.lerp(new THREE.Color('#ffecd0'),.09);else c.multiplyScalar(1.045);return c.multiplyScalar(1+(rand(Math.round(s*99)+face*47)-.5)*.044)}
  function vertex(s,z,d,face,u,v){let p=path(s,A),edge=.006*Math.sin(s*7+z*4)+.003*Math.sin(s*19+z*8),off=d+edge*(face===0||face===1?1:.45);positions.push(p.x+p.nx*off,p.y+p.ny*off,z);let c=cAt(s,face,z);colors.push(c.r,c.g,c.b);uvs.push(u,v)}
  function quad(a,b,c,d){indices.push(a,b,c,b,d,c)}
  // Exterior is lightly browned, and the spiral ends expose the soft sponge interior.
@@ -197,13 +238,13 @@ function sponge(A){
   for(let i=0;i<N;i++)for(let j=0;j<m;j++){let k=off+i*(m+1)+j;quad(k,k+1,k+m+1,k+m+2)}
  }
  for(let s of [0,S]){let off=positions.length/3;for(let d of [-A.t/2,A.t/2])for(let z of [startZ,endZ])vertex(s,z,d,3,z*2,d*2);quad(off,off+1,off+2,off+3)}
- let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();let m=addMesh(food,g,spongeMat,0,0,0);m.userData.dynamic=true;
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();let m=addMesh(food,g,spongeMat,0,0,0);m.userData.dynamic=true;spongeMesh=m;
 }
 // Compact heightfield generated by the actual hand-piped spots. This merges
 // intersecting dollops, retaining colored streaks, star-tip ridges and the
 // smoothed regions drawn by the spatula. Cache it during rolling.
 const GX=144,GZ=72;
-let creamFieldCache=null,creamKey='',creamSurfaceMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.50,side:THREE.DoubleSide});
+let creamFieldCache=null,creamKey='',creamSurfaceMat=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.45,clearcoat:.11,clearcoatRoughness:.42,side:THREE.DoubleSide});
 function creamField(){
  let key=st.dabs.map(d=>[d.s,d.z,d.name,d.vol,d.nozzle,d.flat||0].join(',')).join(';');
  if(creamFieldCache&&key===creamKey)return creamFieldCache;creamKey=key;
@@ -333,6 +374,43 @@ function modelTemplate(name,list){
  else make('sphere',color,0,.08,0,.19,.17,.19);
  return root;
 }
+// Render small pictures of the exact procedural models used by the game.
+const thumbCache=new Map(),thumbWait=new Map(),thumbQueue=[];let thumbScene,thumbCam,thumbTarget,thumbCanvas,thumbCtx,thumbObject;
+function installThumb(el,url){if(!el)return;let img=document.createElement('img');img.alt='';img.src=url;el.style.background='#f2e7d7';el.replaceChildren(img)}
+function requestThumb(kind,item,el){
+ let key=kind+':'+item[0];if(thumbCache.has(key)){installThumb(el,thumbCache.get(key));return}
+ if(!thumbWait.has(key)){thumbWait.set(key,[]);thumbQueue.push({key,kind,item})}
+ thumbWait.get(key).push(el);
+}
+function initThumbs(){
+ if(thumbScene)return;thumbScene=new THREE.Scene();thumbCam=new THREE.OrthographicCamera(-1,1,1,-1,.01,10);
+ thumbScene.add(new THREE.HemisphereLight(0xfff8ec,0xd2baa5,1.20));let a=new THREE.DirectionalLight(0xfff6e8,1.85);a.position.set(-2,4,4);thumbScene.add(a);let b=new THREE.DirectionalLight(0xeaf5ff,.65);b.position.set(2,2,-3);thumbScene.add(b);
+ thumbTarget=new THREE.WebGLRenderTarget(96,96,{depthBuffer:true,stencilBuffer:false});thumbTarget.texture.colorSpace=THREE.LinearSRGBColorSpace;
+ thumbCanvas=document.createElement('canvas');thumbCanvas.width=thumbCanvas.height=96;thumbCtx=thumbCanvas.getContext('2d');if(!thumbCtx)throw Error('thumbnail canvas');
+}
+function buildThumb(kind,item){
+ let [name,color]=item,root=new THREE.Group();
+ if(kind==='fills'||kind==='toppings')return modelTemplate(name,kind==='fills'?ingredients:toppings).clone(true);
+ if(kind==='creams'){addMesh(root,specialGeo('rosette'),new THREE.MeshPhysicalMaterial({color,roughness:.44,clearcoat:.12}),0,0,0,.34,.32,.34);return root}
+ let m=new THREE.MeshStandardMaterial({color,map:crumbTexture||null,roughness:.85});let top=new THREE.MeshStandardMaterial({color:new THREE.Color(color).lerp(new THREE.Color('#a86b37'),.24),roughness:.88,map:crumbTexture||null});
+ addMesh(root,specialGeo('rounded'),m,0,.055,0,.35,.115,.29);addMesh(root,specialGeo('rounded'),top,0,.119,0,.35,.025,.29);return root;
+}
+function makeThumb(job){
+ initThumbs();if(thumbObject)thumbScene.remove(thumbObject);thumbObject=buildThumb(job.kind,job.item);thumbScene.add(thumbObject);thumbObject.updateMatrixWorld(true);
+ let box=new THREE.Box3().setFromObject(thumbObject),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3()),radius=Math.max(.1,size.x,size.y,size.z)*.76;
+ thumbCam.left=thumbCam.bottom=-radius;thumbCam.right=thumbCam.top=radius;thumbCam.updateProjectionMatrix();thumbCam.position.copy(center).add(new THREE.Vector3(1.8,2.4,3.8));thumbCam.lookAt(center);thumbCam.updateMatrixWorld(true);
+ let oldTarget=renderer.getRenderTarget(),oldColor=renderer.getClearColor(new THREE.Color()),oldAlpha=renderer.getClearAlpha(),oldShadow=renderer.shadowMap.enabled;
+ try{renderer.shadowMap.enabled=false;renderer.setRenderTarget(thumbTarget);renderer.setClearColor(0x000000,0);renderer.clear(true,true,true);renderer.render(thumbScene,thumbCam);let rgba=new Uint8Array(96*96*4);renderer.readRenderTargetPixels(thumbTarget,0,0,96,96,rgba);let pix=thumbCtx.createImageData(96,96);for(let y=0;y<96;y++){for(let x=0;x<96;x++){let from=((95-y)*96+x)*4,to=(y*96+x)*4;for(let ch=0;ch<3;ch++){let v=rgba[from+ch]/255;pix.data[to+ch]=Math.round(255*(v<=.0031308?v*12.92:1.055*Math.pow(v,1/2.4)-.055))}pix.data[to+3]=rgba[from+3]}}thumbCtx.putImageData(pix,0,0);return thumbCanvas.toDataURL('image/png')}
+ finally{renderer.setRenderTarget(oldTarget);renderer.setClearColor(oldColor,oldAlpha);renderer.shadowMap.enabled=oldShadow;if(thumbObject){thumbScene.remove(thumbObject);if(job.kind==='cakes'||job.kind==='creams')thumbObject.traverse(o=>{if(o.isMesh)o.material.dispose()});thumbObject=null}}
+}
+let lastThumbTime=0;
+function pumpThumb(t){
+ if(!renderer||active||hold||multiGesture||!thumbQueue.length||t-lastThumbTime<45)return;
+ // Prioritize thumbnails that are still in the current catalog, not an earlier step.
+ let i=thumbQueue.findIndex(q=>thumbWait.get(q.key)?.some(el=>el.isConnected));if(i<0){thumbQueue.length=0;thumbWait.clear();return}
+ let job=thumbQueue.splice(i,1)[0],wait=thumbWait.get(job.key)||[];thumbWait.delete(job.key);lastThumbTime=t;
+ try{let url=makeThumb(job);thumbCache.set(job.key,url);for(let el of wait)if(el.isConnected)installThumb(el,url);dirty=true}catch(err){console.warn('preview skipped',job.key,err)}
+}
 function foodModel(parent,name,list,x,y,z,scale,normalX=0,normalY=1,variation=0,compress=1){
  let root=modelTemplate(name,list).clone(true);root.position.set(x,y,z);root.quaternion.setFromUnitVectors(up,new THREE.Vector3(normalX,normalY,0).normalize());root.rotateY(variation);root.scale.set(scale,scale*compress,scale);
  if(view==='cut')root.traverse(o=>{if(o.isMesh){let id=o.material.uuid;if(!cutMaterials.has(id)){let m=o.material.clone();m.clippingPlanes=[cutPlane];m.clipShadows=true;cutMaterials.set(id,m)}o.material=cutMaterials.get(id)}});
@@ -350,7 +428,7 @@ function outerAt(A,a){
  return {x:p.x+nx*A.t*.5,y:p.y+ny*A.t*.5,nx,ny};
 }
 function drawScene(){
- if(!food)return;releaseFood();let A=params();if(board)board.visible=st.step<3;if(plate)plate.visible=st.step>=3;let Z=frontZ();sponge(A);
+ if(!food)return;releaseFood();let A=params();if(softContact){const done=st.progress>=100;softContact.position.set(done?A.contact:0,st.step>=3?.024:.041,0);softContact.scale.set(done?Math.max(1.45,A.R*2.9):5.35,done?2.9:3.05,1);softContact.material.opacity=st.step>=3?.46:.64}if(rollArrow){rollArrow.visible=st.step===2&&st.progress<100;rollArrow.position.set(A.contact-.12,.045,-W/2-.33);rollArrow.scale.setScalar(clamp((S-A.rLen)*.6,.35,1.05))}if(board)board.visible=st.step<3;if(plate)plate.visible=st.step>=3;let Z=frontZ();sponge(A);
  if(st.step>=1)creamMesh(A);
  if(st.step>=1){let F=creamField();for(let i=0;i<st.fillings.length;i++){
   let d=st.fillings[i];if(view==='cut'&&d.z>Z+.26)continue;let p=path(d.s,A),idx=clamp(Math.round(d.s/S*GX),0,GX)*(GZ+1)+clamp(Math.round((d.z+W/2)/W*GZ),0,GZ),creamH=F.h[idx]||0,curled=d.s<A.rLen-.05,scale=[.67,1,1.37][d.size??1],height=A.t/2+(curled?Math.min(.045,creamH*.22):creamH*.70),compress=curled?Math.min(1,(A.pitch-A.t)/(.245*scale)):1;
@@ -366,9 +444,9 @@ function drawScene(){
  instanceFoodModels();
 }
 function snapshot(thumb){if(!renderer)return '';renderer.render(scene,camera);let c=renderer.domElement;if(!thumb)return c.toDataURL('image/png');let t=document.createElement('canvas');t.width=300;t.height=Math.max(100,Math.round(c.height/c.width*300));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}
-function hit(e,planeY){if(!camera)return null;let rect=$('scene').getBoundingClientRect();mouse.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);ray.setFromCamera(mouse,camera);let point=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(up,-planeY),point))return null;return point}
+function hit(e,planeY){if(!pointerRay(e))return null;let point=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(up,-planeY),point))return null;return point}
 function hitCake(e){let point=hit(e,hbase()+thick()/2);if(!point)return null;let s=S/2-point.x,z=point.z;if(s<0||s>S||Math.abs(z)>W/2)return null;return {s:clamp(s,.07,S-.07),z:clamp(z,-W/2+.07,W/2-.07),x:point.x,y:point.y}}
-function moveBag(p){if(!bag)return;bag.visible=!!p&&st.step===1&&st.tool==='cream'&&view==='work';if(bag.visible){bag.position.set(p.x,p.y+.09,p.z);bag.children[0].material=mat(new THREE.Color(lookup(creams,st.cream)[1]).lerp(new THREE.Color('#fffaf1'),.46),.78);bag.children[1].scale.x=bag.children[1].scale.z=[.125,.18,.25][st.nozzle]}if(spatula){spatula.visible=!!p&&st.step===1&&st.tool==='spread'&&view==='work';if(spatula.visible)spatula.position.set(p.x,p.y+.11,p.z)}dirty=true}
+function moveBag(p){if(!bag)return;bag.visible=!!p&&st.step===1&&st.tool==='cream';if(bag.visible){bag.position.set(p.x,p.y+.09,p.z);bag.rotation.set(0,orbitAngle,-.26,'YXZ');bag.children[0].material=mat(new THREE.Color(lookup(creams,st.cream)[1]).lerp(new THREE.Color('#fffaf1'),.46),.78);bag.children[1].scale.x=bag.children[1].scale.z=[.125,.18,.25][st.nozzle]}if(spatula){spatula.visible=!!p&&st.step===1&&st.tool==='spread';if(spatula.visible){spatula.position.set(p.x,p.y+.11,p.z);spatula.rotation.y=orbitAngle}}dirty=true}
 function squeeze(p,holdTime=false){
  let nozzle=st.nozzle,vol=[.28,.46,.72][nozzle];let existing=st.dabs.find(d=>d.name===st.cream&&Math.hypot(d.s-p.s,d.z-p.z)<.069);
  if(existing){existing.vol=Math.min(5.5,existing.vol+vol*(holdTime?.85:.6));existing.nozzle=Math.max(existing.nozzle,nozzle);existing.flat=0}
@@ -377,21 +455,62 @@ function squeeze(p,holdTime=false){
 }
 function spreadCream(p){let changed=false;for(let d of st.dabs){let dist=Math.hypot(d.s-p.s,d.z-p.z);if(dist<.34&&(d.flat||0)<1){d.flat=clamp((d.flat||0)+.45*(1-dist/.34),0,1);changed=true}}if(changed)mark()}
 function placeFill(p){if(st.fillings.length>=70)return;st.fillings.push({s:p.s,z:p.z,name:st.fill,size:st.fillSize,rot:rand(st.fillings.length+74)*Math.PI*2});mark()}
-function placeDecor(e){let A=params(),r=A.R+A.t/2;
- // Ray-cylinder intersection allows decorations to follow the circular outer surface.
- let rc=ray;hit(e,A.centerY+r);let origin=rc.ray.origin,dir=rc.ray.direction,ox=origin.x-A.contact,oy=origin.y-A.centerY,aa=dir.x*dir.x+dir.y*dir.y,bb=2*(ox*dir.x+oy*dir.y),cc=ox*ox+oy*oy-r*r,disc=bb*bb-4*aa*cc;
- if(disc<0||aa<.000001)return toast('請點擊蛋糕表面');let t=(-bb-Math.sqrt(disc))/(2*aa);if(t<0)return;let p=origin.clone().addScaledVector(dir,t),z=p.z;if(Math.abs(z)>W/2||p.y<A.centerY-r*.3)return toast('請點擊蛋糕上方或側面');if(st.decor.length>=55)return toast('裝飾已滿！');captureUndo();st.decor.push({name:st.topping,a:Math.atan2(p.x-A.contact,p.y-A.centerY),z:clamp(z,-W/2+.04,W/2-.04),size:st.size,rot:rand(st.decor.length+39)*6.28});mark();
+function pointerRay(e){if(!camera)return false;let rect=$('scene').getBoundingClientRect();if(!rect.width||!rect.height)return false;mouse.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);camera.updateMatrixWorld(true);ray.setFromCamera(mouse,camera);return true}
+function surfaceHit(e){if(!spongeMesh||!pointerRay(e))return null;spongeMesh.updateMatrixWorld(true);let hits=ray.intersectObject(spongeMesh,false);return hits[0]||null}
+function decorHit(e){
+ let hit=surfaceHit(e);if(!hit)return null;let p=hit.point,A=params(),a=Math.atan2(p.x-A.contact,p.y-A.centerY),o=outerAt(A,a),distance=Math.hypot(p.x-o.x,p.y-o.y);
+ // Ends and exposed cut face are observation surfaces, not the cylindrical rind.
+ if((Math.abs(hit.face?.normal.z||0)>.67&&(Math.abs(p.z-frontZ())<.04||Math.abs(p.z+W/2)<.04))||distance>.19||p.y<.065)return null;
+ return {a,z:clamp(p.z,-W/2+.04,frontZ()-.04)};
+}
+function placeDecor(e){let p=decorHit(e);if(!p)return;if(st.decor.length>=55)return toast('裝飾已滿！');captureUndo();st.decor.push({name:st.topping,a:p.a,z:p.z,size:st.size,rot:rand(st.decor.length+39)*6.28});mark()}
+function pointerCoords(e){return {pointerId:e.pointerId,clientX:e.clientX,clientY:e.clientY,pointerType:e.pointerType,button:e.button,shiftKey:!!e.shiftKey,altKey:!!e.altKey}}
+function touchPair(){return [...pointers.values()].filter(p=>p.pointerType==='touch').slice(0,2)}
+function pairData(pair){return {x:(pair[0].clientX+pair[1].clientX)/2,y:(pair[0].clientY+pair[1].clientY)/2,d:Math.max(8,Math.hypot(pair[0].clientX-pair[1].clientX,pair[0].clientY-pair[1].clientY))}}
+function orbitStart(e,kind='orbit'){hideTools();active={id:e.pointerId,kind,x:e.clientX,y:e.clientY}}
+function actionKind(e){
+ if(e.button===1||e.button===2&&e.shiftKey)return 'pan';
+ if(e.button===2||e.shiftKey||e.altKey||st.step===0||st.step===4)return 'orbit';
+ if(st.step===1)return hitCake(e)?st.tool:'orbit';
+ if(st.step===2&&st.progress<100)return (surfaceHit(e)||(st.progress<.1&&hitCake(e)))?'roll':'orbit';
+ if(st.step===3)return decorHit(e)?'decor':'orbit';
+ return 'orbit';
+}
+function beginAction(e,kind){
+ if(kind==='orbit'||kind==='pan'){orbitStart(e,kind);return}
+ if(kind==='decor'){active={id:e.pointerId,kind:'decor',x:e.clientX,y:e.clientY};return}
+ if(kind==='roll'){active={id:e.pointerId,kind:'roll',x:e.clientX,y:e.clientY,time:performance.now()};hideTools();return}
+ let p=hitCake(e);if(!p){orbitStart(e);return}
+ captureUndo();active={id:e.pointerId,kind,p,last:p,nextHold:performance.now()+135};
+ if(kind==='cream'){squeeze(p);moveBag(p)}else if(kind==='spread'){spreadCream(p);moveBag(p)}else placeFill(p);
 }
 function pointerDown(e){
- if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();let c=$('scene');c.setPointerCapture(e.pointerId);
- if(view==='cut'){try{c.releasePointerCapture(e.pointerId)}catch{}return}if(view==='orbit'||st.step===0||st.step===4){active={id:e.pointerId,kind:'orbit',x:e.clientX,y:e.clientY};if(view!=='orbit'){view='orbit';setCamera();renderUI()}return}
- if(st.step===1){let p=hitCake(e);if(!p)return;captureUndo();active={id:e.pointerId,kind:st.tool,p,last:p,nextHold:performance.now()+130};if(st.tool==='cream'){squeeze(p);moveBag(p)}else if(st.tool==='spread'){spreadCream(p);moveBag(p)}else placeFill(p);return}
- if(st.step===2&&st.progress<100){active={id:e.pointerId,kind:'roll',x:e.clientX,time:performance.now()};return}
- if(st.step===3&&view==='work')placeDecor(e)
+ if(e.pointerType==='mouse'&&![0,1,2].includes(e.button))return;e.preventDefault();lastPointerKind=e.pointerType||'mouse';let c=$('scene');try{c.setPointerCapture(e.pointerId)}catch{}pointers.set(e.pointerId,pointerCoords(e));
+ if(touchPair().length>=2){active=null;hold=false;hideTools();multiGesture=pairData(touchPair());return}
+ if(multiGesture)return;
+ let k=actionKind(e);
+ // A brief touch grace period distinguishes a tap/piping gesture from pinching.
+ if(e.pointerType==='touch'&&!['orbit','pan','decor','roll'].includes(k)){active={id:e.pointerId,kind:'pending',start:pointerCoords(e),action:k,deadline:performance.now()+115};return}
+ beginAction(e,k);
 }
-function pointerMove(e){if(!active){if(st.step===1&&st.tool!=='fill'&&view==='work')moveBag(hitCake(e));return}if(e.pointerId!==active.id)return;
- if(active.kind==='orbit'){orbitAngle-=(e.clientX-active.x)*.011;orbitHeight=clamp(orbitHeight+(e.clientY-active.y)*.024,2,11);active.x=e.clientX;active.y=e.clientY;camera.position.set(Math.sin(orbitAngle)*8,orbitHeight,Math.cos(orbitAngle)*8);camera.lookAt(0,.32,0);dirty=true;return}
- if(active.kind==='roll'){let dx=active.x-e.clientX,dt=Math.max(12,performance.now()-active.time);active.x=e.clientX;active.time=performance.now();if(dx<=0)return;let gain=dx/$('scene').clientWidth*110,rate=gain/dt*1000;advance(gain,rate);return}
+function rollDrag(dx,dy,dt){
+ if(!camera)return;let A=params(),center=new THREE.Vector3(A.contact,A.centerY,0),from=center.clone().project(camera),to=center.clone().add(new THREE.Vector3(-1,0,0)).project(camera),w=canvasSize.w||$('scene').clientWidth,h=canvasSize.h||$('scene').clientHeight;
+ let ax=(to.x-from.x)*w*.5,ay=-(to.y-from.y)*h*.5,den=Math.hypot(ax,ay);if(den<.1)return;
+ // Reprojection makes the roll direction follow world-space -X even after turning 180 degrees.
+ let along=(dx*ax+dy*ay)/den;if(along<=0)return;
+ let gain=clamp(along/Math.max(17,den)*100/S,0,16),rate=gain/Math.max(12,dt)*1000;advance(gain,rate);
+}
+function pointerMove(e){
+ if(pointers.has(e.pointerId))pointers.set(e.pointerId,pointerCoords(e));
+ let pair=touchPair();
+ if(pair.length>=2){let g=pairData(pair);if(multiGesture){orbitBy(g.x-multiGesture.x,g.y-multiGesture.y);changeZoom(multiGesture.d/g.d)}multiGesture=g;return}
+ if(multiGesture)return;
+ if(!active){if(e.pointerType!=='touch'&&st.step===1&&st.tool!=='fill'&&!e.buttons)moveBag(hitCake(e));return}
+ if(e.pointerId!==active.id)return;
+ if(active.kind==='pending'){let a=active;if(Math.hypot(e.clientX-a.start.clientX,e.clientY-a.start.clientY)<5)return;beginAction(a.start,a.action);if(!active)return}
+ if(active.kind==='orbit'||active.kind==='pan'){let dx=e.clientX-active.x,dy=e.clientY-active.y;active.x=e.clientX;active.y=e.clientY;if(active.kind==='pan')panBy(dx,dy);else orbitBy(dx,dy);return}
+ if(active.kind==='decor'){let dx=e.clientX-active.x,dy=e.clientY-active.y;if(Math.hypot(dx,dy)>6){active.kind='orbit';active.x=e.clientX;active.y=e.clientY;orbitBy(dx,dy)}return}
+ if(active.kind==='roll'){let dx=e.clientX-active.x,dy=e.clientY-active.y,dt=performance.now()-active.time;active.x=e.clientX;active.y=e.clientY;active.time=performance.now();rollDrag(dx,dy,dt);return}
  let p=hitCake(e);if(!p){active.p=null;active.last=null;moveBag(null);return}active.p=p;
  let last=active.last,gap=active.kind==='cream'?[.054,.081,.105][st.nozzle]:active.kind==='spread'?.056:[.17,.27,.36][st.fillSize];
  const apply=p=>active.kind==='cream'?squeeze(p):active.kind==='spread'?spreadCream(p):placeFill(p);
@@ -399,14 +518,22 @@ function pointerMove(e){if(!active){if(st.step===1&&st.tool!=='fill'&&view==='wo
  else{let d=Math.hypot(p.s-last.s,p.z-last.z),n=Math.floor(d/gap);if(n>0){for(let i=1;i<=Math.min(n,45);i++){let f=Math.min(1,i*gap/d),pt={s:last.s+(p.s-last.s)*f,z:last.z+(p.z-last.z)*f};apply(pt);active.last=pt}}}
  active.nextHold=performance.now()+135;moveBag(p);
 }
-function pointerUp(e){if(active&&active.id===e.pointerId){active=null;if(bag)bag.visible=false;if(spatula)spatula.visible=false;dirty=true}}
+function finishPointer(e,cancelled=false){
+ pointers.delete(e.pointerId);
+ if(multiGesture){if(touchPair().length>=2)multiGesture=pairData(touchPair());else if(pointers.size===0)multiGesture=null;active=null;hideTools();return}
+ if(active&&active.id===e.pointerId){let a=active;if(!cancelled){if(a.kind==='pending')beginAction(a.start,a.action);else if(a.kind==='decor')placeDecor(e)}active=null;hideTools()}
+}
+function pointerUp(e){finishPointer(e,false)}
+function pointerCancel(e){finishPointer(e,true)}
 function setupHold(){let b=$('rollHold');if(!b)return;function start(e){if(st.progress>=100)return;e.preventDefault();hold=true;if(e.pointerId!==undefined)b.setPointerCapture(e.pointerId)}function stop(){hold=false}b.onpointerdown=start;b.onpointerup=stop;b.onpointercancel=stop;b.onlostpointercapture=stop;b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();hold=true}};b.onkeyup=e=>{if(e.key===' '||e.key==='Enter')stop()};b.onblur=stop}
-window.addEventListener('blur',()=>{active=null;hold=false;if(bag)bag.visible=false;if(spatula)spatula.visible=false});
+window.addEventListener('blur',cancelInteraction);
 let geomDirty=true;
 function loop(t){requestAnimationFrame(loop);let dt=nowPrev?Math.min(.07,(t-nowPrev)/1000):0;nowPrev=t;
+ if(active?.kind==='pending'&&t>=active.deadline){let a=active;beginAction(a.start,a.action)}
  if(active?.kind==='cream'&&active.p&&t>=active.nextHold){squeeze(active.p,true);active.nextHold=t+135}
  if(hold&&st.step===2){advance(dt*17,17);if(st.progress>=100)hold=false}
  if(dirty){if(geomDirty){drawScene();geomDirty=false}renderer.render(scene,camera);dirty=false}
+ pumpThumb(t);
 }
 renderUI();try{init3D();dirty=true}catch(e){console.error(e);$('fallback').classList.remove('hidden')}
 </script>
