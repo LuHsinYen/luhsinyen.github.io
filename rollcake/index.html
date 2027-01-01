@@ -8,15 +8,18 @@
 :root{--ink:#453b34;--muted:#87766b;--paper:#fffaf2;--line:#e5d8c8;--red:#a95045;--pink:#f1d7ce;--green:#596c54;--cream:#f6ecdd}
 *{box-sizing:border-box}body{margin:0;background:#f6ecdd;color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #8d9b73;outline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}button,input[type=range]{touch-action:manipulation}button{user-select:none;-webkit-user-select:none}body{min-height:100vh}.app{max-width:1390px;margin:auto;padding:18px 26px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:15px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;background:#a95045;color:#fffaf2;border-radius:50%;display:grid;place-content:center;font-size:22px;font-weight:900;transform:rotate(-8deg);box-shadow:inset 0 0 0 4px #a95045,inset 0 0 0 5px #fce2d9}.brand b{font-weight:900;font-size:21px;letter-spacing:-.7px}.brand small{display:block;font-size:10px;letter-spacing:1.9px;font-weight:800;color:#917d70}.top-actions{display:flex;gap:7px}.small-btn,.quiet{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-weight:750}.small-btn:hover,.quiet:hover{background:#f0e4d5}.intro{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:22px 0 15px}.intro h1{margin:0;font-size:clamp(26px,3.5vw,39px);font-weight:900;letter-spacing:-1.1px}.intro p{margin:4px 0 0;color:var(--muted);font-size:13px}.version{font-family:monospace;color:var(--muted);font-size:12px;white-space:nowrap}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:14px}.steps div{background:#eadfce;border-radius:9px;padding:10px 8px;text-align:center;font-size:12px;color:#88796d;font-weight:800}.steps div.done{background:#e0e8d7;color:#56664e}.steps div.current{background:#ac594c;color:#fff9ef}.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:14px;align-items:start}.panel{border:1px solid var(--line);background:var(--paper);border-radius:18px;overflow:hidden}.stage{position:sticky;top:12px}.stage-header{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);gap:10px}.stage-header b{font-size:13px}.view-btns{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.view-btns button{background:#efe5d8;padding:7px 10px;border-radius:7px;font-size:11px;font-weight:800}.view-btns button.active{color:white;background:var(--green)}.view-btns button{min-width:31px;min-height:31px}.camera-guide{color:#8b7b6e;background:#f9f1e7;border-top:1px solid var(--line);font-size:11px;padding:9px 13px;line-height:1.45;user-select:none}.choice.visual{padding:5px 8px 5px 5px;min-height:43px}.choice-thumb{width:32px;height:32px;flex:none;border-radius:8px;background:#f2e7d7;display:grid;place-items:center;overflow:hidden;font-size:19px}.choice-thumb img{display:block;width:100%;height:100%;object-fit:contain}.choice.active .choice-thumb{background:#f7e3d8}.choice.visual span:last-child{overflow-wrap:anywhere}.viewport{isolation:isolate}.scene-status,.hint{backdrop-filter:blur(8px)}.viewport{height:clamp(390px,47vw,600px);position:relative;background:#d9c2a8;overflow:hidden}canvas#scene{width:100%;height:100%;display:block;touch-action:none;outline:none}.hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;background:#fffaf1ed;border:1px solid #e5d8c8;border-radius:30px;padding:8px 14px;color:#6f6056;font-size:12px;font-weight:700;pointer-events:none}.scene-status{position:absolute;top:12px;left:12px;background:#fffaf1eb;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;pointer-events:none}.stage-footer{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;gap:12px;color:var(--muted);font-size:12px}.stage-footer b{color:var(--green)}.work{padding:20px}.stage-title{font-size:24px;font-weight:900;letter-spacing:-.5px;margin:0 0 5px}.note{color:var(--muted);font-size:12px;line-height:1.65;margin:6px 0 12px}.field{margin:18px 0}.field label,.label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:850;font-size:13px;margin-bottom:8px}.field label span{font-size:12px;color:var(--muted);font-weight:700}.choices{display:flex;flex-wrap:wrap;gap:6px;max-height:185px;overflow:auto;padding:1px}.choice{background:#fffdf8;border:1px solid #ded3c5;border-radius:9px;padding:8px 9px;line-height:1.15;min-height:34px;font-size:12px;display:inline-flex;gap:5px;align-items:center;text-align:left;transition:background .12s}.choice:hover{background:#f9eade}.choice.active{background:#f4ddd2;border-color:#bd7462;box-shadow:inset 0 0 0 1px #bd7462;color:#86463b;font-weight:800}.swatch{width:14px;height:14px;flex:none;border:1px solid #0002;border-radius:50%;display:inline-block}.tools{display:flex;gap:6px;margin:12px 0}.tools button{flex:1;border-radius:9px;background:#eee4d7;padding:10px 6px;font-size:12px;font-weight:800}.tools button.active{background:var(--green);color:white}.tools button:hover{filter:brightness(.95)}.range{width:100%;accent-color:var(--red);margin:0}input[type=color]{width:40px;height:33px;border:0;background:transparent;padding:0;cursor:pointer}.inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.subpanel{border:1px solid var(--line);border-radius:12px;background:#fcf4e7;padding:12px;margin-top:14px}.metric{display:flex;justify-content:space-between;font-size:12px;font-weight:800;margin:5px 0 8px}.bar{height:8px;background:#e6d9c9;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;width:0;background:#8b9e78;transition:width .1s;border-radius:20px}.bar.warn i{background:#cf8150}.nav{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px;margin-top:20px}.primary{background:var(--red);color:#fffaf2;border-radius:10px;flex:1;padding:12px 16px;font-weight:900;box-shadow:0 3px 0 #84443c}.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #84443c}.danger{background:#f5ded8;color:#943e35;border-radius:8px;padding:8px 11px;font-size:12px;font-weight:800}.rollbtn{width:100%;touch-action:none;min-height:60px;margin-top:13px;background:#a95045;color:white;border-radius:12px;font-size:15px;font-weight:900;box-shadow:0 3px 0 #794033}.rollbtn[disabled]{background:#809473;box-shadow:none}.hidden{display:none!important}.scoretotal{font-size:54px;line-height:1;font-weight:900;letter-spacing:-2.5px;color:var(--red);margin-top:14px}.scoretotal small{font-size:18px;letter-spacing:0}.resultgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:14px 0}.score{padding:12px;background:#f1e6d7;border-radius:10px}.score b{display:block;font-size:25px}.score small{font-size:11px;color:var(--muted)}.review{font-weight:800;line-height:1.6;margin:10px 0;color:#594c41}.book{margin-top:16px;padding:20px}.book h2{margin:0;font-size:22px}.bookgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px}.bookitem{border:1px solid var(--line);border-radius:11px;padding:10px;background:#fffdf8;overflow-wrap:anywhere;font-size:11px;min-height:105px}.bookitem b{font-size:13px;display:block;margin:4px 0}.bookitem.lock{background:#eee5d8;color:#84766a}.bookitem img{width:100%;aspect-ratio:1.7;object-fit:cover;border-radius:7px}.bookitem p{margin:5px 0;line-height:1.6}.bookitem .emoji{font-size:23px}.book-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.toast{position:fixed;z-index:20;bottom:18px;left:50%;transform:translateX(-50%);color:#fff8ec;background:#453b34;border-radius:22px;padding:12px 17px;font-size:13px;max-width:90vw;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s}.toast.show{opacity:1}.foot{text-align:center;color:#a18c7c;font-size:11px;margin:20px 0 2px}.fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#f2e4d1;z-index:2;padding:24px;line-height:1.6}
 @media(max-width:800px){.app{padding:10px 10px 24px}.top{padding-bottom:10px}.brand b{font-size:17px}.brand small{font-size:9px;letter-spacing:.9px}.logo{width:37px;height:37px;font-size:17px}.small-btn{padding:8px;font-size:12px}.intro{margin:15px 0 10px}.intro p{font-size:11px}.version{font-size:10px}.steps{gap:3px;margin-bottom:9px}.steps div{font-size:10px;padding:8px 2px}.layout{display:flex;flex-direction:column;gap:10px}.stage{position:sticky;top:0;z-index:3;width:100%}.work{width:100%;padding:15px}.viewport{height:clamp(285px,80vw,455px)}.stage-header{padding:9px 12px}.stage-footer{padding:9px 12px}.stage-footer{font-size:11px}.hint{font-size:11px;padding:6px 11px;bottom:8px}.scene-status{font-size:11px;top:8px;left:8px}.field{margin:14px 0}.choices{max-height:156px}.choice{min-height:38px}.book{padding:12px}.bookgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stage-title{font-size:22px}}
+/* Food-is-the-focus, with a quieter contemporary pastry counter treatment. */
+:root{--ink:#3e3832;--muted:#84776b;--paper:#fffdf9;--line:#e5ddd3;--red:#8f4938;--green:#5a6b55;--cream:#f7f2e8}
+body{background:#f7f3ec}.stage{background:#fffdf9}.viewport{background:#dfd9d1}.panel{border-color:#e0d9d0;box-shadow:0 3px 12px #40342b08}.choice-thumb{background:#f1eae0}.choice.active .choice-thumb{background:#f5dfd4}.stage-header,.work{background:#fffdfa}.primary{background:#92503e;box-shadow:0 2px 0 #6f392c}.steps div.current{background:#945341}.logo{background:#92503e}.camera-guide{background:#fbf7f0}.choice{border-color:#e4ddd3}.choice.active{background:#f6e6dc}.viewport{height:clamp(390px,47vw,600px)}@media(max-width:800px){.viewport{height:clamp(285px,80vw,455px)}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head>
 <body><main class="app">
 <header class="top"><div class="brand"><div class="logo">卷!</div><div><b>ROLL! 生乳捲研究所</b><small>SWISS ROLL LAB</small></div></div><div class="top-actions"><button class="small-btn" id="bookBtn">圖鑑 <b id="bookCount">0/12</b></button><button class="small-btn" id="resetBtn">↻ 重來</button></div></header>
-<div class="intro"><div><h1>今天要捲什麼？</h1><p>做一份甜點，或一份無人敢吃的實驗品。</p></div><span class="version">V5.0</span></div>
+<div class="intro"><div><h1>今天要捲什麼？</h1><p>做一份甜點，或一份無人敢吃的實驗品。</p></div><span class="version">V6.0</span></div>
 <nav class="steps" id="steps"></nav>
 <div class="layout">
-<section class="panel stage"><div class="stage-header"><b id="stageLabel">蛋糕工作台</b><div class="view-btns"><button id="viewZoomOut" title="縮小" aria-label="縮小">−</button><button id="viewZoomIn" title="放大" aria-label="放大">＋</button><button id="viewCenter" title="移回蛋糕中央，保留角度">置中</button><button id="viewCut" class="hidden" aria-pressed="false">切面</button></div></div><div class="viewport"><canvas id="scene" aria-label="3D 生乳捲工作台" tabindex="0"></canvas><div class="scene-status" id="sceneStatus">原味香草蛋糕</div><div class="hint" id="hint">選擇蛋糕胚口味</div><div id="fallback" class="fallback hidden">3D 畫面無法啟動。請確認瀏覽器支援 WebGL，並重新整理。</div></div><div class="stage-footer"><span id="counterText">蛋糕胚準備中</span><b id="toolStatus">製作中</b></div><div class="camera-guide" id="cameraGuide"></div></section>
+<section class="panel stage"><div class="stage-header"><b id="stageLabel">蛋糕工作台</b><div class="view-btns"><button id="viewZoomOut" title="縮小" aria-label="縮小">−</button><button id="viewZoomIn" title="放大" aria-label="放大">＋</button><button id="viewCenter" title="移回蛋糕中央，保留角度">置中</button><button id="viewCut" class="hidden" aria-pressed="false">切面</button></div></div><div class="viewport"><div id="assetLoading" style="position:absolute;inset:0;display:grid;place-items:center;background:#e0d8cb;color:#6f6156;font-weight:800;z-index:3">正在載入食材材質…</div><canvas id="scene" aria-label="3D 生乳捲工作台" tabindex="0"></canvas><div class="scene-status" id="sceneStatus">原味香草蛋糕</div><div class="hint" id="hint">選擇蛋糕胚口味</div><div id="fallback" class="fallback hidden">3D 畫面無法啟動。請確認瀏覽器支援 WebGL，並重新整理。</div></div><div class="stage-footer"><span id="counterText">蛋糕胚準備中</span><b id="toolStatus">製作中</b></div><div class="camera-guide" id="cameraGuide"></div></section>
 <section class="panel work"><h2 class="stage-title" id="title">選擇蛋糕胚</h2><div id="content"></div><div class="nav"><button class="quiet hidden" id="backBtn">上一步</button><button class="primary" id="nextBtn">下一步 →</button></div></section>
 </div>
 <section id="bookPanel" class="panel book hidden"><div class="book-head"><h2>生乳捲圖鑑</h2><button class="quiet" id="closeBook">關閉</button></div><div class="tools"><button id="achTab" class="active">配方圖鑑</button><button id="recordTab">我的作品</button></div><p id="bookInfo" class="note"></p><div id="bookGrid" class="bookgrid"></div></section>
@@ -24,8 +27,8 @@
 <script type="module">
 import * as THREE from 'three';
 const $=id=>document.getElementById(id), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), rand=(n)=>{let v=Math.sin(n*90.741+19.23)*43758.5453;return v-Math.floor(v)}, S=4.65,W=2.32;
-const cakes=[['原味香草','#e9ba7d'],['可可巧克力','#80513e'],['抹茶','#809759'],['草莓','#eaa0a5'],['竹炭墨魚','#343238'],['芥末','#b4bd48'],['咖哩','#c58b32'],['土雞高湯','#c99b68'],['藍莓','#777eb2'],['紫薯','#9877a8'],['菠菜','#789b66'],['番茄','#c96b58'],['黑糖','#9a6748'],['玉米濃湯','#e6c96e'],['紅麴','#bd6663'],['榴槤','#d2b95d'],['咖啡','#a77b58'],['黑芝麻','#6e6866']];
-const creams=[['鮮奶油','#fff2d8'],['香草卡士達','#ffe2a5'],['巧克力甘納許','#624236'],['抹茶奶油','#9aad73'],['草莓奶霜','#f5abb6'],['芥末美乃滋','#b8bd58'],['咖哩白醬','#d0a048'],['蒜味奶油','#e8d7a6'],['麻辣奶油','#b95240'],['鹹蛋黃醬','#e2ae48'],['藍紋起司醬','#a2ad79'],['黑芝麻奶霜','#6c686a'],['玉米濃湯醬','#f0ca75'],['優格奶霜','#f6f6e8'],['花生醬','#be9469'],['紫薯奶霜','#bda2ce'],['海苔奶油','#405642'],['焦糖奶油','#bc8658']];
+const cakes=[['原味香草','#f3d29a'],['可可巧克力','#80513e'],['抹茶','#809759'],['草莓','#eaa0a5'],['竹炭墨魚','#343238'],['芥末','#b4bd48'],['咖哩','#c58b32'],['土雞高湯','#c99b68'],['藍莓','#777eb2'],['紫薯','#9877a8'],['菠菜','#789b66'],['番茄','#c96b58'],['黑糖','#9a6748'],['玉米濃湯','#e6c96e'],['紅麴','#bd6663'],['榴槤','#d2b95d'],['咖啡','#a77b58'],['黑芝麻','#6e6866']];
+const creams=[['鮮奶油','#fff7eb'],['香草卡士達','#ffe2a5'],['巧克力甘納許','#624236'],['抹茶奶油','#9aad73'],['草莓奶霜','#f5abb6'],['芥末美乃滋','#b8bd58'],['咖哩白醬','#d0a048'],['蒜味奶油','#e8d7a6'],['麻辣奶油','#b95240'],['鹹蛋黃醬','#e2ae48'],['藍紋起司醬','#a2ad79'],['黑芝麻奶霜','#6c686a'],['玉米濃湯醬','#f0ca75'],['優格奶霜','#f6f6e8'],['花生醬','#be9469'],['紫薯奶霜','#bda2ce'],['海苔奶油','#405642'],['焦糖奶油','#bc8658']];
 const ingredients=[['草莓','#df5262','🍓','berry'],['香蕉','#e8c45a','🍌','slice'],['芒果','#f0a52f','🥭','cube'],['紅豆','#8e514b','🫘','bean'],['珍珠','#594138','🧋','ball'],['巧克力脆片','#594038','🍫','cube'],['芥末','#b9c64b','🟢','blob'],['咖哩雞肉','#c58b32','🍛','chunk'],['土雞肉絲','#c99b68','🍗','strip'],['玉米筍','#e8d27c','🌽','strip'],['泡菜','#c75b4c','🥬','leaf'],['起司','#f0c85d','🧀','cube'],['海苔','#31483b','🍙','leaf'],['魚卵','#e97843','🟠','ball'],['蒜頭','#eee3c8','🧄','blob'],['香菜','#5d965e','🌿','leaf'],['臭豆腐','#96734e','🟫','cube'],['鳳梨','#e8c44e','🍍','chunk'],['培根','#c97872','🥓','strip'],['小黃瓜','#75a96b','🥒','slice'],['葡萄','#79629d','🍇','ball'],['棉花糖','#f6dbe0','🍬','cube'],['薯條','#e4b85c','🍟','strip'],['炸雞','#b87943','🍗','chunk'],['滷蛋','#e7c85d','🥚','slice'],['毛豆','#75a66c','🫛','bean'],['肉鬆','#b98770','🟤','chunk'],['鮪魚','#d98b83','🐟','cube'],['芋泥','#9d80b7','🍠','blob'],['鹹蛋黃','#e7a93d','🟡','ball'],['榴槤','#cba74a','🟨','chunk'],['辣椒','#c33831','🌶️','strip'],['黑糖麻糬','#a97b57','🍡','blob'],['蘑菇','#b19c83','🍄','blob']];
 const toppings=[['草莓切片','#df5262','🍓','berry'],['藍莓','#5c6699','🫐','ball'],['薄荷葉','#67966a','🌿','leaf'],['巧克力淋醬','#51362d','🍫','blob'],['糖粉','#fff5df','✨','dust'],['珍珠糖','#f4d6bd','🍬','ball'],['餅乾碎','#b68a60','🍪','chunk'],['起司片','#f1cb62','🧀','cube'],['海苔片','#354b3e','🍙','leaf'],['香菜','#5d965e','🌿','leaf'],['辣椒圈','#c44e3d','🌶️','ring'],['炸蒜酥','#d6a65b','🧄','chunk'],['小番茄','#d95a4f','🍅','ball'],['迷你雞腿','#b87846','🍗','drum'],['蟑螂造型軟糖','#51463e','🪳','bug'],['眼球糖珠','#f3e8dc','👁️','eye'],['金箔','#d9b65c','✨','leaf'],['彩色蠟燭','#e78c9a','🕯️','candle'],['迷你薯條','#e6b553','🍟','strip'],['鮭魚卵','#e67c43','🟠','ball'],['棉花糖','#f4cbd5','🍬','cube'],['小熊餅乾','#b77c52','🧸','bear'],['培根脆片','#bd746c','🥓','strip'],['迷你香腸','#b9695d','🌭','bean'],['奶油花','#fff2dc','🌼','rosette']];
 const powders=[['不撒粉',null],['糖粉','#fff7e7'],['可可粉','#76503d'],['抹茶粉','#718456'],['咖哩粉','#c58b32'],['海苔粉','#455a48'],['辣椒粉','#b94d3d'],['肉鬆','#b98770'],['起司粉','#e7bd55']];
@@ -152,12 +155,80 @@ $('nextBtn').onclick=next;$('backBtn').onclick=back;$('resetBtn').onclick=()=>{i
 let scene,camera,renderer,world,food,bag,spatula,plate,board,spongeMesh,rollArrow,dirty=true,active=null,hold=false,nowPrev=0,orbitAngle=.29,orbitElevation=.95,zoom=1;
 const panOffset=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),pointers=new Map();let multiGesture=null,lastPointerKind='mouse',canvasSize={w:0,h:0};
 function isTouchDevice(){return lastPointerKind==='touch'||(typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches)}
-const geos={},mats={},qtmp=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),dummy=new THREE.Object3D();
-function mat(c,rough=.85){let k=(c?.isColor?'#'+c.getHexString():String(c))+'|'+rough;return mats[k]??(mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:rough}))}
+const geos={},mats={},photoMats=new Map(),photoTiles={},qtmp=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0),ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),dummy=new THREE.Object3D();
+function mat(c,rough=.85){let k=(c?.isColor?'#'+c.getHexString():String(c))+'|'+rough;return mats[k]??(mats[k]=new THREE.MeshStandardMaterial({color:c,roughness:rough,envMapIntensity:.30}))}
 function geo(type){if(geos[type])return geos[type];let g;if(type==='cube')g=new THREE.BoxGeometry(1,1,1);else if(type==='ring')g=new THREE.TorusGeometry(.38,.16,8,18);else if(type==='chunk')g=new THREE.IcosahedronGeometry(.62,1);else if(type==='half')g=new THREE.SphereGeometry(.5,24,12,0,Math.PI*2,0,Math.PI/2);else if(type==='cone')g=new THREE.ConeGeometry(.5,1,24);else if(type==='cylinder')g=new THREE.CylinderGeometry(.5,.5,1,20);else if(type==='tiny')g=new THREE.SphereGeometry(.5,8,5);else g=new THREE.SphereGeometry(.5,16,10);return geos[type]=g}
 function addMesh(parent,geometry,material,x,y,z,sx=1,sy=1,sz=1){let m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
 function makeTexture(){let c=document.createElement('canvas');c.width=c.height=512;const ctx=c.getContext('2d');ctx.fillStyle='#fff9f0';ctx.fillRect(0,0,512,512);for(let i=0;i<7600;i++){let x=rand(i*5)*512,y=rand(i*5+1)*512,r=.45+rand(i*5+2)*2.45;ctx.fillStyle=i%4===0?'#6e503442':i%3===0?'#9b795127':'#ffffff8a';ctx.beginPath();ctx.ellipse(x,y,r,r*(.48+rand(i)*.42),rand(i)*6,0,Math.PI*2);ctx.fill();if(i%5===0){ctx.fillStyle='#ffffff84';ctx.beginPath();ctx.ellipse(x+.6,y-.5,r*.76,r*.24,rand(i)*6,0,Math.PI*2);ctx.fill()}}let t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
-let spongeMat,crumbTexture;
+let spongeMat,crustMat,crumbTexture,crustTexture,bagShell,paperMaterial;
+const tileNames=['crumb','crust','cream','paper','strawberry','strawberryCut','mango','chocolate','cucumber','banana','fried','chicken','blueberry','leaf','bacon','biscuit'];
+function canvasTex(canvas,colorSpace=THREE.SRGBColorSpace){
+ const t=new THREE.CanvasTexture(canvas);t.colorSpace=colorSpace;t.wrapS=t.wrapT=THREE.MirroredRepeatWrapping;t.anisotropy=4;return t
+}
+function slicePhotoAtlas(img){
+ for(let i=0;i<16;i++){
+  let c=document.createElement('canvas');c.width=c.height=256;let ctx=c.getContext('2d',{willReadFrequently:true}),sx=img.width/4,sy=img.height/4;
+  ctx.drawImage(img,(i%4)*sx+2,Math.floor(i/4)*sy+2,sx-4,sy-4,0,0,256,256);
+  const pixels=ctx.getImageData(0,0,256,256),data=pixels.data;let mean=0;
+  for(let k=0;k<data.length;k+=4)mean+=data[k]*.2126+data[k+1]*.7152+data[k+2]*.0722;mean/=data.length/4;
+  const neutralCanvas=document.createElement('canvas'),bumpCanvas=document.createElement('canvas');neutralCanvas.width=neutralCanvas.height=bumpCanvas.width=bumpCanvas.height=256;
+  const nc=neutralCanvas.getContext('2d'),bc=bumpCanvas.getContext('2d'),neutral=nc.createImageData(256,256),bump=bc.createImageData(256,256);
+  const cream=i===2,paper=i===3,target=cream?244:paper?235:i===0?222:i===1?204:226,contrast=cream?.23:paper?.42:i===0?1.25:i===1?1.05:.78;
+  for(let k=0;k<data.length;k+=4){let gray=(data[k]*.2126+data[k+1]*.7152+data[k+2]*.0722),v=clamp(target+(gray-mean)*contrast,22,255),b=clamp(128+(gray-mean)*(cream?.5:1.75),0,255);for(let j=0;j<3;j++){neutral.data[k+j]=v;bump.data[k+j]=b}neutral.data[k+3]=bump.data[k+3]=255}
+  nc.putImageData(neutral,0,0);bc.putImageData(bump,0,0);
+  photoTiles[tileNames[i]]={raw:canvasTex(c),neutral:canvasTex(neutralCanvas),bump:canvasTex(bumpCanvas,THREE.NoColorSpace)}
+ }
+}
+async function loadPhotoAtlas(){
+ try{const module=await import('./photo-materials-v6.js');let image=new Image();image.src=module.default;await image.decode();slicePhotoAtlas(image);return true}
+ catch(err){console.warn('Photographic material load skipped; procedural materials remain available.',err);return false}
+}
+function materialTag(name,typ,color,sx,sy,sz){
+ // Match the photographic swatch to the specific model surface, not the whole ingredient.
+ if(typ==='tiny')return null;
+ if(typ==='leafshape')return 'leaf';
+ if(typ==='rosette')return 'cream';
+ if(typ==='strawberry')return name.includes('切片')?(new THREE.Color(color).r>.9&&new THREE.Color(color).g>.18?'strawberryCut':'strawberry'):'strawberry';
+ if(name.includes('芒果')&&typ==='rounded')return 'mango';
+ if(name.includes('巧克力')&&(typ==='rounded'||typ==='sphere'))return 'chocolate';
+ if(name.includes('香蕉')&&typ==='cylinder')return 'banana';
+ if(name.includes('黃瓜')&&typ==='cylinder'&&sy>.04)return 'cucumber';
+ if((name.includes('炸雞')||name.includes('雞腿')||name.includes('咖哩雞')||name.includes('炸蒜')||name.includes('臭豆腐'))&&sx>.05&&sy>.055&&(typ==='chunk'||typ==='rounded'||typ==='sphere'))return 'fried';
+ if((name.includes('土雞')||name.includes('肉鬆'))&&sx>.055)return 'chicken';
+ if(name.includes('培根')&&typ==='rounded'&&sy>.03)return 'bacon';
+ if(name.includes('藍莓')&&sx>.15&&typ==='sphere')return 'blueberry';
+ if(name.includes('餅乾')&&sx>.055)return 'biscuit';
+ return null
+}
+function foodSurface(name,typ,color,rough,sx,sy,sz){
+ let tag=materialTag(name,typ,color,sx,sy,sz),tile=photoTiles[tag];
+ if(!tile)return mat(color,rough);
+ let c=new THREE.Color(color),tintable=tag==='cream'||tag==='blueberry'||tag==='biscuit',key=tag+'|'+c.getHexString()+'|'+rough;
+ if(!photoMats.has(key)){let shade=tintable?c:new THREE.Color('#fff8ee').lerp(c,tag==='leaf'?.10:.06),bump=tag==='fried'?.022:tag==='biscuit'?.015:tag==='cream'?.0035:tag==='strawberry'?.0055:.006;
+ photoMats.set(key,new THREE.MeshStandardMaterial({color:shade,map:tintable?tile.neutral:tile.raw,bumpMap:tile.bump,bumpScale:bump,roughness:tag==='strawberry'||tag==='mango'?.39:tag==='cream'?.46:rough,envMapIntensity:tag==='cream'?.24:.42,side:typ==='leafshape'?THREE.DoubleSide:THREE.FrontSide}))}
+ return photoMats.get(key)
+}
+function studioEnvironment(){
+ try{
+  let env=new THREE.Scene();env.background=new THREE.Color('#b4ada3');
+  for(let [x,y,z,w,h,intensity] of [[-3,5,3,5,3,3.0],[3,2,-3,3,3,1.9],[0,6,0,2.6,2.6,2.6]]){
+   let panel=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1).multiplyScalar(intensity),side:THREE.DoubleSide}));panel.position.set(x,y,z);panel.lookAt(0,0,0);env.add(panel)
+  }
+  let pmrem=new THREE.PMREMGenerator(renderer),rt=pmrem.fromScene(env,.08);scene.environment=rt.texture;pmrem.dispose();env.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
+ }catch(e){console.warn('Studio reflections not available',e)}
+}
+function pastryBagGeometry(){
+ let pos=[],uv=[],idx=[],profile=[[.095,.070],[.16,.108],[.28,.167],[.45,.238],[.63,.296],[.81,.315],[.99,.256],[1.12,.135],[1.20,.071],[1.24,.043]],n=36;
+ for(let j=0;j<profile.length;j++){let [y,r]=profile[j];for(let i=0;i<=n;i++){let a=i/n*Math.PI*2,fold=1+.040*Math.cos(a*5+y*3)+.016*Math.sin(a*9-y*7)+.018*Math.sin(a+y*4),radius=r*fold;pos.push(Math.cos(a)*radius+Math.sin(y*2.5)*.023,y,Math.sin(a)*radius*.88);uv.push(i/n,j/(profile.length-1))}}
+ for(let j=0;j<profile.length-1;j++)for(let i=0;i<n;i++){let k=j*(n+1)+i;idx.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g
+}
+function parchmentGeometry(){
+ let g=new THREE.PlaneGeometry(5.12,2.76,30,18);let p=g.attributes.position;
+ for(let i=0;i<p.count;i++){let x=p.getX(i),z=p.getY(i),edge=clamp((Math.abs(x)-2.28)*4,0,1)+clamp((Math.abs(z)-1.12)*4,0,1),height=(Math.sin(x*8+z*2)*.0035+Math.sin(x*4-z*9)*.003+Math.sin(x*14+z*11)*.0015)*(1+edge*2)+edge*.009;p.setZ(i,height)}
+ g.computeVertexNormals();return g
+}
+
 function woodTexture(){
  let c=document.createElement('canvas');c.width=512;c.height=256;let ctx=c.getContext('2d'),image=ctx.createImageData(c.width,c.height);
  for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){let f=y*.19+Math.sin(x*.011+y*.024)*2.1+Math.sin(x*.041)*.68,grain=Math.sin(f)*4+Math.sin(f*2.9)*1.8+Math.sin(y*.89+x*.018)*1.4,n=(rand(x+y*c.width)-.5)*3.4,k=(y*c.width+x)*4;image.data[k]=224+grain+n;image.data[k+1]=186+grain*.93+n;image.data[k+2]=142+grain*.79+n;image.data[k+3]=255}
@@ -166,26 +237,38 @@ function woodTexture(){
 function contactTexture(){let c=document.createElement('canvas');c.width=c.height=128;let ctx=c.getContext('2d'),g=ctx.createRadialGradient(64,64,5,64,64,63);g.addColorStop(0,'#5e43304a');g.addColorStop(.35,'#5e433033');g.addColorStop(.72,'#5e433010');g.addColorStop(1,'#5e433000');ctx.fillStyle=g;ctx.fillRect(0,0,128,128);return new THREE.CanvasTexture(c)}
 let softContact;
 function init3D(){
- scene=new THREE.Scene();scene.background=new THREE.Color('#eaded0');scene.fog=new THREE.Fog('#eaded0',17,55);camera=new THREE.PerspectiveCamera(37,1,.045,80);
- renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,isTouchDevice()?1.55:2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.10;
- const hemi=new THREE.HemisphereLight(0xfffbf5,0xd2c3b3,1.45);scene.add(hemi);
- let light=new THREE.DirectionalLight(0xfff4e6,2.35);light.position.set(-4.8,8.5,5.7);light.castShadow=true;let shadowRes=isTouchDevice()?1024:2048;light.shadow.mapSize.set(shadowRes,shadowRes);Object.assign(light.shadow.camera,{left:-5.8,right:5.8,top:5.8,bottom:-5.8,near:.5,far:24});light.shadow.bias=-.0003;light.shadow.normalBias=.025;light.shadow.radius=3;scene.add(light);
- let fillLight=new THREE.DirectionalLight(0xe9f1ff,.75);fillLight.position.set(4,5,3);scene.add(fillLight);let rim=new THREE.DirectionalLight(0xffefe1,1.1);rim.position.set(1,6,-6);scene.add(rim);
+ scene=new THREE.Scene();scene.background=new THREE.Color('#dfd9d1');scene.fog=new THREE.Fog('#dfd9d1',18,55);camera=new THREE.PerspectiveCamera(37,1,.045,80);
+ renderer=new THREE.WebGLRenderer({canvas:$('scene'),antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,isTouchDevice()?1.55:2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.localClippingEnabled=true;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.02;studioEnvironment();
+ const hemi=new THREE.HemisphereLight(0xfffaf2,0xc6c0b6,1.15);scene.add(hemi);
+ let light=new THREE.DirectionalLight(0xfff7ea,2.65);light.position.set(-4.8,8.5,5.7);light.castShadow=true;let shadowRes=isTouchDevice()?1024:2048;light.shadow.mapSize.set(shadowRes,shadowRes);Object.assign(light.shadow.camera,{left:-5.8,right:5.8,top:5.8,bottom:-5.8,near:.5,far:24});light.shadow.bias=-.0003;light.shadow.normalBias=.025;light.shadow.radius=3;scene.add(light);
+ let fillLight=new THREE.DirectionalLight(0xeaf0f9,.55);fillLight.position.set(4,5,3);scene.add(fillLight);let rim=new THREE.DirectionalLight(0xfff0d9,.85);rim.position.set(1,6,-6);scene.add(rim);
  world=new THREE.Group();scene.add(world);food=new THREE.Group();scene.add(food);
- let counter=addMesh(world,geo('cube'),mat('#e7d6bd',.90),0,-.31,0,48,.5,48);counter.castShadow=false;
+ let counter=addMesh(world,geo('cube'),mat('#dfdbd3',.85),0,-.31,0,48,.5,48);counter.castShadow=false;
  let shadowMat=new THREE.MeshBasicMaterial({map:contactTexture(),transparent:true,depthWrite:false,opacity:.8});softContact=new THREE.Mesh(new THREE.PlaneGeometry(1,1),shadowMat);softContact.rotation.x=-Math.PI/2;softContact.position.set(0,.043,0);softContact.renderOrder=1;world.add(softContact);
- // A wooden work board and baking parchment, visible along the cake's edges.
+ // A shallow original brushed-steel baking tray and wrinkled baking parchment.
  board=new THREE.Group();world.add(board);
- let woodMap=woodTexture(),woodMat=new THREE.MeshStandardMaterial({map:woodMap,color:'#d9b78c',roughness:.74}),boardSide=mat('#ac7d4f',.75);
- addMesh(board,specialGeo('rounded'),boardSide,0,-.115,0,5.86,.23,3.62);
- addMesh(board,specialGeo('rounded'),woodMat,0,.002,0,5.86,.038,3.62);
- let paperMat=new THREE.MeshStandardMaterial({color:'#fffaf0',roughness:.99});
- let paper=addMesh(board,geo('cube'),paperMat,0,.028,0,5.15,.014,2.76);paper.castShadow=false;
- plate=new THREE.Group();world.add(plate);const ceramic=new THREE.MeshPhysicalMaterial({color:'#f7f1e7',roughness:.29,clearcoat:.38,clearcoatRoughness:.24});addMesh(plate,new THREE.CylinderGeometry(1,1.02,.10,80),ceramic,0,-.08,0,2.37,1,1.65);addMesh(plate,new THREE.CylinderGeometry(.96,.98,.045,80),mat('#fff8ee',.42),0,-.008,0,2.37,1,1.65);let rimPlate=addMesh(plate,new THREE.TorusGeometry(1,.027,12,80),ceramic,0,.023,0,2.28,1.55,1);rimPlate.rotation.x=-Math.PI/2;plate.visible=false;
+ const trayMat=new THREE.MeshPhysicalMaterial({color:'#41403d',roughness:.49,metalness:.72,envMapIntensity:.8,clearcoat:.08}),rimMat=new THREE.MeshStandardMaterial({color:'#9d9d99',roughness:.31,metalness:.84,envMapIntensity:1.0});
+ addMesh(board,specialGeo('rounded'),trayMat,0,-.075,0,5.85,.14,3.5);
+ addMesh(board,specialGeo('rounded'),rimMat,0,.005,-1.66,5.69,.11,.135);
+ addMesh(board,specialGeo('rounded'),rimMat,0,.005,1.66,5.69,.11,.135);
+ addMesh(board,specialGeo('rounded'),rimMat,-2.79,.005,0,.14,.11,3.28);
+ addMesh(board,specialGeo('rounded'),rimMat,2.79,.005,0,.14,.11,3.28);
+ paperMaterial=new THREE.MeshStandardMaterial({color:'#f7e8cd',roughness:.98,map:photoTiles.paper?.neutral||null,bumpMap:photoTiles.paper?.bump||null,bumpScale:.008,side:THREE.DoubleSide,envMapIntensity:.10});
+ let paper=addMesh(board,parchmentGeometry(),paperMaterial,0,.025,0);paper.rotation.x=-Math.PI/2;paper.castShadow=false;
+ plate=new THREE.Group();world.add(plate);let ceramic=new THREE.MeshPhysicalMaterial({color:'#f6f4ed',roughness:.24,clearcoat:.42,clearcoatRoughness:.19,envMapIntensity:.70,side:THREE.DoubleSide});
+ let plateProfile=[[0,-.04],[.63,-.04],[.76,-.035],[.85,-.015],[.93,.012],[.99,.045],[1,.065],[.984,.082],[.963,.076],[.90,.045],[.80,.014],[.68,.009],[0,.009]].map(([x,y])=>new THREE.Vector2(x,y));
+ addMesh(plate,new THREE.LatheGeometry(plateProfile,96),ceramic,0,.014,0,2.30,1,1.61);plate.visible=false;
  rollArrow=new THREE.Group();world.add(rollArrow);let arrowmat=mat('#a95045',.7);addMesh(rollArrow,geo('cube'),arrowmat,-.23,.02,0,.46,.035,.10);let tip=addMesh(rollArrow,geo('cone'),arrowmat,-.54,.02,0,.24,.29,.24);tip.rotation.z=Math.PI/2;tip.scale.z=.62;rollArrow.visible=false;
- crumbTexture=makeTexture();let crumbBump=crumbTexture.clone();crumbBump.colorSpace=THREE.NoColorSpace;crumbBump.needsUpdate=true;spongeMat=new THREE.MeshStandardMaterial({map:crumbTexture,bumpMap:crumbBump,bumpScale:.018,vertexColors:true,roughness:.87,side:THREE.DoubleSide});
- bag=new THREE.Group();scene.add(bag);let body=addMesh(bag,geo('cone'),mat('#fff8e9'),0,.63,0,.65,1.12,.65);body.rotation.z=Math.PI;addMesh(bag,geo('cone'),mat('#b9b2a4',.4),0,.07,0,.18,.30,.18).rotation.z=Math.PI;addMesh(bag,geo('sphere'),mat('#e7c5a4'),0,1.18,0,.46,.16,.46);bag.rotation.z=-.26;bag.visible=false;
- spatula=new THREE.Group();scene.add(spatula);let blade=addMesh(spatula,geo('cube'),mat('#c7c9c6',.24),0,.035,0,.48,.035,.28);blade.rotation.z=-.08;let stem=addMesh(spatula,geo('cylinder'),mat('#a2a6a4',.25),.28,.11,0,.06,.29,.06);stem.rotation.z=-1.2;let grip=addMesh(spatula,geo('sphere'),mat('#a66b4a',.65),.51,.21,0,.46,.11,.13);grip.rotation.z=.34;spatula.visible=false;
+ crumbTexture=photoTiles.crumb?.neutral||makeTexture();crustTexture=photoTiles.crust?.neutral||crumbTexture;let crumbBump=photoTiles.crumb?.bump||crumbTexture.clone();crumbBump.colorSpace=THREE.NoColorSpace;crumbBump.needsUpdate=true;
+ spongeMat=new THREE.MeshStandardMaterial({map:crumbTexture,bumpMap:crumbBump,bumpScale:.026,vertexColors:true,roughness:.91,side:THREE.DoubleSide,envMapIntensity:.12});
+ crustMat=new THREE.MeshStandardMaterial({map:crustTexture,bumpMap:photoTiles.crust?.bump||crumbBump,bumpScale:.012,vertexColors:true,roughness:.79,side:THREE.DoubleSide,envMapIntensity:.15});
+ creamSurfaceMat.map=photoTiles.cream?.neutral||null;creamSurfaceMat.bumpMap=photoTiles.cream?.bump||null;creamSurfaceMat.bumpScale=.0038;creamSurfaceMat.envMapIntensity=.27;creamSurfaceMat.needsUpdate=true;
+ bag=new THREE.Group();scene.add(bag);bagShell=new THREE.MeshPhysicalMaterial({color:'#fff7e9',roughness:.42,clearcoat:.32,clearcoatRoughness:.28,envMapIntensity:.45,side:THREE.DoubleSide});
+ addMesh(bag,pastryBagGeometry(),bagShell,0,0,0);
+ const tipGeo=new THREE.LatheGeometry([[.032,-.10],[.035,-.10],[.075,.085],[.08,.11],[.073,.13]].map(([x,y])=>new THREE.Vector2(x,y)),36);
+ addMesh(bag,tipGeo,new THREE.MeshStandardMaterial({color:'#c4c4c1',metalness:.91,roughness:.22,envMapIntensity:1.25,side:THREE.DoubleSide}),0,.015,0);
+ addMesh(bag,geo('sphere'),bagShell,0,1.24,0,.115,.11,.12);bag.rotation.z=-.26;bag.visible=false;
+ spatula=new THREE.Group();scene.add(spatula);let blade=addMesh(spatula,specialGeo('rounded'),new THREE.MeshStandardMaterial({color:'#d5d4d2',roughness:.25,metalness:.86,envMapIntensity:1.0}),0,.035,0,.48,.035,.24);blade.rotation.z=-.08;let stem=addMesh(spatula,geo('cylinder'),new THREE.MeshStandardMaterial({color:'#b5b8b8',metalness:.85,roughness:.26,envMapIntensity:1.0}),.28,.11,0,.06,.29,.06);stem.rotation.z=-1.2;let grip=addMesh(spatula,geo('sphere'),mat('#a66b4a',.65),.51,.21,0,.46,.11,.13);grip.rotation.z=.34;spatula.visible=false;
  const c=$('scene');c.addEventListener('pointerdown',pointerDown);c.addEventListener('pointermove',pointerMove);c.addEventListener('pointerup',pointerUp);c.addEventListener('pointercancel',pointerCancel);c.addEventListener('lostpointercapture',pointerCancel);c.addEventListener('pointerleave',()=>{if(!active)hideTools()});c.addEventListener('contextmenu',e=>e.preventDefault());c.addEventListener('wheel',e=>{e.preventDefault();changeZoom(Math.exp(clamp(e.deltaY,-220,220)*.0015))},{passive:false});
  c.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','+','=','-'].includes(e.key)){e.preventDefault();if(e.key==='+'||e.key==='=')changeZoom(.88);else if(e.key==='-')changeZoom(1.13);else orbitBy((e.key==='ArrowLeft'?18:e.key==='ArrowRight'?-18:0),(e.key==='ArrowUp'?18:e.key==='ArrowDown'?-18:0))}});
  window.addEventListener('resize',resize);if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(c);resize();requestAnimationFrame(loop);
@@ -227,18 +310,19 @@ function path(s,A){
 }
 function frontZ(){return view==='cut'?0:W/2}
 function sponge(A){
- const N=158,positions=[],colors=[],uvs=[],indices=[],base=new THREE.Color(cakeColor()),bands=['#f4a9ae','#efcb83','#aace9e','#97c9da','#bba4d0','#e9a2ba'].map(x=>new THREE.Color(x)),endZ=frontZ(),startZ=-W/2;
- function cAt(s,face,z){let c=st.color==='rainbow'?bands[Math.min(bands.length-1,Math.floor(s/S*bands.length))].clone():base.clone();if(face===1)c.lerp(new THREE.Color('#a76a35'),.23).multiplyScalar(.91);else if(face>1)c.lerp(new THREE.Color('#ffecd0'),.09);else c.multiplyScalar(1.045);return c.multiplyScalar(1+(rand(Math.round(s*99)+face*47)-.5)*.044)}
+ const N=158,positions=[],colors=[],uvs=[],indices=[],groups=[],base=new THREE.Color(cakeColor()),bands=['#f4a9ae','#efcb83','#aace9e','#97c9da','#bba4d0','#e9a2ba'].map(x=>new THREE.Color(x)),endZ=frontZ(),startZ=-W/2;
+ function cAt(s,face,z){let c=st.color==='rainbow'?bands[Math.min(bands.length-1,Math.floor(s/S*bands.length))].clone():base.clone();if(face===1)c.lerp(new THREE.Color('#b06b32'),st.color===null&&st.cake==='原味香草'?.58:.25).multiplyScalar(.94);else if(face>1)c.lerp(new THREE.Color('#fff0cc'),.12);else c.multiplyScalar(1.015);return c.multiplyScalar(1+(rand(Math.round(s*99)+face*47)-.5)*.044)}
  function vertex(s,z,d,face,u,v){let p=path(s,A),edge=.006*Math.sin(s*7+z*4)+.003*Math.sin(s*19+z*8),off=d+edge*(face===0||face===1?1:.45);positions.push(p.x+p.nx*off,p.y+p.ny*off,z);let c=cAt(s,face,z);colors.push(c.r,c.g,c.b);uvs.push(u,v)}
  function quad(a,b,c,d){indices.push(a,b,c,b,d,c)}
  // Exterior is lightly browned, and the spiral ends expose the soft sponge interior.
  for(let face=0;face<4;face++){
-  const m=face<2?16:3,off=positions.length/3;
-  for(let i=0;i<=N;i++)for(let j=0;j<=m;j++){let t=j/m,s=S*i/N,z,d;if(face===0||face===1){z=startZ+(endZ-startZ)*t;d=(face===0?1:-1)*A.t/2}else{z=face===2?endZ:startZ;d=A.t*(t-.5)}vertex(s,z,d,face,s*1.85,face<2?z*1.85:t*.52)}
+  const m=face<2?22:5,off=positions.length/3,groupStart=indices.length;
+  for(let i=0;i<=N;i++)for(let j=0;j<=m;j++){let t=j/m,s=S*i/N,z,d;if(face===0||face===1){z=startZ+(endZ-startZ)*t;d=(face===0?1:-1)*A.t/2}else{z=face===2?endZ:startZ;d=A.t*(t-.5)}vertex(s,z,d,face,s*(face===1?1.5:1.72),face<2?z*1.72:t*.42)}
   for(let i=0;i<N;i++)for(let j=0;j<m;j++){let k=off+i*(m+1)+j;quad(k,k+1,k+m+1,k+m+2)}
+  groups.push([groupStart,indices.length-groupStart,face===1?1:0]);
  }
- for(let s of [0,S]){let off=positions.length/3;for(let d of [-A.t/2,A.t/2])for(let z of [startZ,endZ])vertex(s,z,d,3,z*2,d*2);quad(off,off+1,off+2,off+3)}
- let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();let m=addMesh(food,g,spongeMat,0,0,0);m.userData.dynamic=true;spongeMesh=m;
+ const capsStart=indices.length;for(let s of [0,S]){let off=positions.length/3;for(let d of [-A.t/2,A.t/2])for(let z of [startZ,endZ])vertex(s,z,d,3,z*2,d*2);quad(off,off+1,off+2,off+3)}groups.push([capsStart,indices.length-capsStart,0]);
+ let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);for(let [start,count,material] of groups)g.addGroup(start,count,material);g.computeVertexNormals();let m=addMesh(food,g,crustMat?[spongeMat,crustMat]:spongeMat,0,0,0);m.userData.dynamic=true;spongeMesh=m;
 }
 // Compact heightfield generated by the actual hand-piped spots. This merges
 // intersecting dollops, retaining colored streaks, star-tip ridges and the
@@ -262,14 +346,14 @@ function creamField(){
 }
 function creamMesh(A){
  if(!st.dabs.length)return;
- let F=creamField(),jMax=view==='cut'?GZ/2:GZ,cols=jMax+1,pos=[],colors=[],idx=[];
+ let F=creamField(),jMax=view==='cut'?GZ/2:GZ,cols=jMax+1,pos=[],colors=[],uv=[],idx=[];
  function level(i,j){let s=i/GX*S,k=i*(GZ+1)+j,hh=F.h[k],curled=A.finish?1:clamp((A.rLen-s)/.18,0,1),limit=Math.max(.025,A.pitch-A.t-A.tailShift(s));return hh*(1-curled)+Math.min(hh,limit*.96)*curled}
- function vert(i,j,bottom=false){let s=i/GX*S,z=j/GZ*W-W/2,p=path(s,A),k=i*(GZ+1)+j,hh=bottom?0:level(i,j),d=A.t/2+.002+hh;pos.push(p.x+p.nx*d,p.y+p.ny*d,z);colors.push(F.r[k]||.98,F.g[k]||.92,F.b[k]||.82)}
+ function vert(i,j,bottom=false){let s=i/GX*S,z=j/GZ*W-W/2,p=path(s,A),k=i*(GZ+1)+j,hh=bottom?0:level(i,j),d=A.t/2+.002+hh;pos.push(p.x+p.nx*d,p.y+p.ny*d,z);colors.push(F.r[k]||.98,F.g[k]||.92,F.b[k]||.82);uv.push(s*1.35,z*1.35+(bottom?.22:0))}
  for(let i=0;i<=GX;i++)for(let j=0;j<=jMax;j++)vert(i,j);
  for(let i=0;i<GX;i++)for(let j=0;j<jMax;j++){let k=i*cols+j;if(Math.max(level(i,j),level(i+1,j),level(i,j+1),level(i+1,j+1))>.008)idx.push(k,k+1,k+cols,k+1,k+cols+1,k+cols)}
  // Close the cream layer at both visible roll ends, including the sliced face.
  for(let j of [0,jMax])for(let i=0;i<GX;i++)if(Math.max(level(i,j),level(i+1,j))>.008){let k=pos.length/3;vert(i,j);vert(i+1,j);vert(i,j,true);vert(i+1,j,true);idx.push(k,k+1,k+2,k+1,k+3,k+2)}
- let geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geom.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geom.setIndex(idx);geom.computeVertexNormals();let mesh=addMesh(food,geom,creamSurfaceMat,0,0,0);mesh.userData.dynamic=true;
+ let geom=new THREE.BufferGeometry();geom.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geom.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geom.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geom.setIndex(idx);geom.computeVertexNormals();let mesh=addMesh(food,geom,creamSurfaceMat,0,0,0);mesh.userData.dynamic=true;
 }
 function batchSphere(items){
  // Instancing keeps long hand-piped cream trails inexpensive, including mobile.
@@ -287,9 +371,9 @@ function specialGeo(name){
  }else if(name==='strawberry'){
   g=new THREE.LatheGeometry([[0,-.5],[.14,-.43],[.31,-.23],[.45,.03],[.48,.21],[.40,.36],[.20,.46],[0,.46]].map(a=>new THREE.Vector2(...a)),28);
  }else if(name==='leafshape'){
-  let pos=[],idx=[];for(let i=0;i<=12;i++){let t=i/12,w=Math.sin(Math.PI*t)*.50;for(let j=0;j<3;j++)pos.push(t-.5,(1-Math.abs(j-1))*.085*Math.sin(Math.PI*t)+(j-1)*.03,(j-1)*w)}for(let i=0;i<12;i++)for(let j=0;j<2;j++){let k=i*3+j;idx.push(k,k+1,k+3,k+1,k+4,k+3)}g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  let pos=[],uv=[],idx=[];for(let i=0;i<=12;i++){let t=i/12,w=Math.sin(Math.PI*t)*.50;for(let j=0;j<3;j++){pos.push(t-.5,(1-Math.abs(j-1))*.085*Math.sin(Math.PI*t)+(j-1)*.03,(j-1)*w);uv.push(t,j/2)}}for(let i=0;i<12;i++)for(let j=0;j<2;j++){let k=i*3+j;idx.push(k,k+1,k+3,k+1,k+4,k+3)}g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
  }else if(name==='rosette'){
-  let pos=[],idx=[];const n=48,levels=22;for(let j=0;j<=levels;j++){let t=j/levels,base=.50*Math.pow(Math.max(0.001,1-t),.60)*(1+.06*Math.sin(t*20));for(let i=0;i<=n;i++){let a=i/n*2*Math.PI,rad=base*(1+.13*Math.cos(a*8-t*5));pos.push(Math.cos(a)*rad,t-.03,Math.sin(a)*rad)}}for(let j=0;j<levels;j++)for(let i=0;i<n;i++){let k=j*(n+1)+i;idx.push(k,k+1,k+n+1,k+1,k+n+2,k+n+1)}g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+  let pos=[],uv=[],idx=[];const n=48,levels=22;for(let j=0;j<=levels;j++){let t=j/levels,base=.50*Math.pow(Math.max(0.001,1-t),.60)*(1+.06*Math.sin(t*20));for(let i=0;i<=n;i++){let a=i/n*2*Math.PI,rad=base*(1+.13*Math.cos(a*8-t*5));pos.push(Math.cos(a)*rad,t-.03,Math.sin(a)*rad);uv.push(i/n,t)}}for(let j=0;j<levels;j++)for(let i=0;i<n;i++){let k=j*(n+1)+i;idx.push(k,k+n+1,k+1,k+1,k+n+1,k+n+2)}g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
  }else g=geo(name);
  return geos[name]=g;
 }
@@ -298,8 +382,8 @@ function modelTemplate(name,list){
  let data=lookup(list,name),[,color,,type]=data,id=list===ingredients?'i:':'t:',key=id+name;
  if(modelCache.has(key))return modelCache.get(key);
  let root=new THREE.Group();modelCache.set(key,root);
- const make=(typ,c,a,b,d,sx,sy,sz,rough=.65)=>addMesh(root,specialGeo(typ),mat(c,rough),a,b,d,sx,sy,sz);
- const seed=(x,y,z,c='#e6c275',sx=.013,sy=.009,sz=.018)=>make('tiny',c,x,y,z,sx,sy,sz,.71);
+ const make=(typ,c,a,b,d,sx,sy,sz,rough=.65)=>addMesh(root,specialGeo(typ),foodSurface(name,typ,c,rough,sx,sy,sz),a,b,d,sx,sy,sz);
+ const seed=(x,y,z,c='#e6c275',sx=.013,sy=.009,sz=.018)=>make('tiny',c,x,y,z,sx*.78,sy*.78,sz*.78,.65);
  const leaf=(c,x,y,z,scale=.12,angle=0)=>{let o=make('leafshape',c,x,y,z,scale,.17,scale*.5);o.material.side=THREE.DoubleSide;o.rotation.y=angle;return o};
  const leafVein=(c,x,y,z,sx,ang=0)=>{let o=make('sphere',c,x,y,z,sx,.013,.012,.83);o.rotation.y=ang;return o};
  if(type==='berry'){
@@ -391,8 +475,8 @@ function initThumbs(){
 function buildThumb(kind,item){
  let [name,color]=item,root=new THREE.Group();
  if(kind==='fills'||kind==='toppings')return modelTemplate(name,kind==='fills'?ingredients:toppings).clone(true);
- if(kind==='creams'){addMesh(root,specialGeo('rosette'),new THREE.MeshPhysicalMaterial({color,roughness:.44,clearcoat:.12}),0,0,0,.34,.32,.34);return root}
- let m=new THREE.MeshStandardMaterial({color,map:crumbTexture||null,roughness:.85});let top=new THREE.MeshStandardMaterial({color:new THREE.Color(color).lerp(new THREE.Color('#a86b37'),.24),roughness:.88,map:crumbTexture||null});
+ if(kind==='creams'){addMesh(root,specialGeo('rosette'),new THREE.MeshPhysicalMaterial({color,roughness:.45,clearcoat:.12,map:photoTiles.cream?.neutral||null,bumpMap:photoTiles.cream?.bump||null,bumpScale:.003}),0,0,0,.34,.32,.34);return root}
+ let m=new THREE.MeshStandardMaterial({color,map:crumbTexture||null,roughness:.85,bumpMap:photoTiles.crumb?.bump||null,bumpScale:.012});let top=new THREE.MeshStandardMaterial({color:new THREE.Color(color).lerp(new THREE.Color('#b06b32'),.40),roughness:.80,map:crustTexture||crumbTexture||null,bumpMap:photoTiles.crust?.bump||null,bumpScale:.007});
  addMesh(root,specialGeo('rounded'),m,0,.055,0,.35,.115,.29);addMesh(root,specialGeo('rounded'),top,0,.119,0,.35,.025,.29);return root;
 }
 function makeThumb(job){
@@ -427,6 +511,15 @@ function outerAt(A,a){
  let r=A.R+A.b*angle,s=clamp(A.lengthAt(r),0,S),p=path(s,A),nx=-p.nx,ny=-p.ny;
  return {x:p.x+nx*A.t*.5,y:p.y+ny*A.t*.5,nx,ny};
 }
+function sprinkleCrumbs(A){
+ let count=st.step>=3?24:34,material=foodSurface('餅乾碎','chunk',new THREE.Color(cakeColor()).lerp(new THREE.Color('#bc874f'),.25),.93,.06,.06,.06);
+ let mesh=new THREE.InstancedMesh(geo('chunk'),material,count);
+ for(let i=0;i<count;i++){
+  let x,z;if(st.step>=3){let angle=rand(i+901)*Math.PI*2;x=Math.sin(angle)*(A.R+.23+rand(i+902)*.38);z=Math.cos(angle)*(W/2+.10+rand(i+903)*.18)}
+  else{let edge=i%4;let t=rand(i+905);x=edge<2?(edge===0?-1:1)*(S/2+.025+rand(i+906)*.10):(t-.5)*S;z=edge>=2?(edge===2?-1:1)*(W/2+.025+rand(i+907)*.085):(t-.5)*W}
+  let size=.013+rand(i+908)*.018;dummy.position.set(x,st.step>=3?.032:.035,z);dummy.rotation.set(rand(i+3)*6,rand(i+5)*6,rand(i+7)*6);dummy.scale.set(size,size*.70,size*.92);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix)
+ }mesh.instanceMatrix.needsUpdate=true;mesh.receiveShadow=true;mesh.castShadow=true;food.add(mesh)
+}
 function drawScene(){
  if(!food)return;releaseFood();let A=params();if(softContact){const done=st.progress>=100;softContact.position.set(done?A.contact:0,st.step>=3?.024:.041,0);softContact.scale.set(done?Math.max(1.45,A.R*2.9):5.35,done?2.9:3.05,1);softContact.material.opacity=st.step>=3?.46:.64}if(rollArrow){rollArrow.visible=st.step===2&&st.progress<100;rollArrow.position.set(A.contact-.12,.045,-W/2-.33);rollArrow.scale.setScalar(clamp((S-A.rLen)*.6,.35,1.05))}if(board)board.visible=st.step<3;if(plate)plate.visible=st.step>=3;let Z=frontZ();sponge(A);
  if(st.step>=1)creamMesh(A);
@@ -441,12 +534,12 @@ function drawScene(){
   for(let d of st.decor){if(view==='cut'&&d.z>Z+.22)continue;let o=outerAt(A,d.a);foodModel(food,d.name,toppings,o.x,o.y,d.z,[.72,1.05,1.45][d.size],o.nx,o.ny,d.rot)}
   const powder=lookup(powders,st.powder)[1];if(powder){let dots=[];for(let i=0;i<245;i++){let a=(rand(i+44)-.5)*2.5,z=(rand(i+552)-.5)*W*.96;if(z>Z)continue;let o=outerAt(A,a);dots.push({color:powder,x:o.x+o.nx*.012,y:o.y+o.ny*.012,z,nx:o.nx,ny:o.ny,sx:.025+rand(i)*.017,sy:.016,sz:.028})}batchSphere(dots)}
  }
- instanceFoodModels();
+ instanceFoodModels();sprinkleCrumbs(A);
 }
 function snapshot(thumb){if(!renderer)return '';renderer.render(scene,camera);let c=renderer.domElement;if(!thumb)return c.toDataURL('image/png');let t=document.createElement('canvas');t.width=300;t.height=Math.max(100,Math.round(c.height/c.width*300));t.getContext('2d').drawImage(c,0,0,t.width,t.height);return t.toDataURL('image/jpeg',.75)}
 function hit(e,planeY){if(!pointerRay(e))return null;let point=new THREE.Vector3();if(!ray.ray.intersectPlane(new THREE.Plane(up,-planeY),point))return null;return point}
 function hitCake(e){let point=hit(e,hbase()+thick()/2);if(!point)return null;let s=S/2-point.x,z=point.z;if(s<0||s>S||Math.abs(z)>W/2)return null;return {s:clamp(s,.07,S-.07),z:clamp(z,-W/2+.07,W/2-.07),x:point.x,y:point.y}}
-function moveBag(p){if(!bag)return;bag.visible=!!p&&st.step===1&&st.tool==='cream';if(bag.visible){bag.position.set(p.x,p.y+.09,p.z);bag.rotation.set(0,orbitAngle,-.26,'YXZ');bag.children[0].material=mat(new THREE.Color(lookup(creams,st.cream)[1]).lerp(new THREE.Color('#fffaf1'),.46),.78);bag.children[1].scale.x=bag.children[1].scale.z=[.125,.18,.25][st.nozzle]}if(spatula){spatula.visible=!!p&&st.step===1&&st.tool==='spread';if(spatula.visible){spatula.position.set(p.x,p.y+.11,p.z);spatula.rotation.y=orbitAngle}}dirty=true}
+function moveBag(p){if(!bag)return;bag.visible=!!p&&st.step===1&&st.tool==='cream';if(bag.visible){bag.position.set(p.x,p.y+.09,p.z);bag.rotation.set(0,orbitAngle,-.26,'YXZ');if(bagShell)bagShell.color.copy(new THREE.Color(lookup(creams,st.cream)[1]).lerp(new THREE.Color('#fffaf1'),.58));bag.children[1].scale.x=bag.children[1].scale.z=[.72,1,1.27][st.nozzle]}if(spatula){spatula.visible=!!p&&st.step===1&&st.tool==='spread';if(spatula.visible){spatula.position.set(p.x,p.y+.11,p.z);spatula.rotation.y=orbitAngle}}dirty=true}
 function squeeze(p,holdTime=false){
  let nozzle=st.nozzle,vol=[.28,.46,.72][nozzle];let existing=st.dabs.find(d=>d.name===st.cream&&Math.hypot(d.s-p.s,d.z-p.z)<.069);
  if(existing){existing.vol=Math.min(5.5,existing.vol+vol*(holdTime?.85:.6));existing.nozzle=Math.max(existing.nozzle,nozzle);existing.flat=0}
@@ -535,6 +628,7 @@ function loop(t){requestAnimationFrame(loop);let dt=nowPrev?Math.min(.07,(t-nowP
  if(dirty){if(geomDirty){drawScene();geomDirty=false}renderer.render(scene,camera);dirty=false}
  pumpThumb(t);
 }
-renderUI();try{init3D();dirty=true}catch(e){console.error(e);$('fallback').classList.remove('hidden')}
+async function boot(){renderUI();try{await Promise.race([loadPhotoAtlas(),new Promise(resolve=>setTimeout(resolve,10000))]);init3D();dirty=true}catch(e){console.error(e);$('fallback').classList.remove('hidden')}finally{$('assetLoading')?.remove()}}
+boot();
 </script>
 </body></html>
